@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observation Manual for Collective Serious Games — Interactive Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#201E1B;
+  --ink-soft:#57534C;
+  --paper:#F7F4EC;
+  --paper-raised:#FFFFFF;
+  --line:#E4DFD2;
+  --obs:#3F9350;   /* green - observation sheet */
+  --obs-bg:#E8F4EA;
+  --act:#2E86C1;   /* blue - action tracking */
+  --act-bg:#E7F1FA;
+  --ind:#D99A2B;   /* amber - indicators */
+  --ind-bg:#FBF1DF;
+  --pos:#CC4B37;   /* red - positions */
+  --pos-bg:#FBE9E4;
+  --step1:#201E1B;
+  --step2:#CC4B37;
+  --step3:#3F9350;
+  --step4:#2E86C1;
+  --step5:#D99A2B;
+  --radius:14px;
+  --sidebar-w:280px;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Source Serif 4',serif;
+  --font-mono:'IBM Plex Mono',monospace;
+}
+html[data-lang="th"]{
+  --font-display:'Noto Sans Thai','Space Grotesk',sans-serif;
+  --font-body:'Noto Serif Thai','Source Serif 4',serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--ind-bg);}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--ink);
+  color:#EDEAE1;
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow-y:auto;
+  padding:24px 0 40px;
+  z-index:40;
+}
+.sidebar::-webkit-scrollbar{width:6px;}
+.sidebar::-webkit-scrollbar-thumb{background:#4a463f;border-radius:3px;}
+.brand{
+  padding:0 22px 18px;
+  border-bottom:1px solid #3a362f;
+  margin-bottom:10px;
+}
+.brand-mark{
+  display:flex;align-items:center;gap:8px;margin-bottom:10px;
+}
+.brand-shapes{width:34px;height:34px;position:relative;flex-shrink:0;}
+.brand-shapes span{position:absolute;display:block;}
+.brand-shapes .c1{width:16px;height:16px;border-radius:50%;background:var(--pos);top:0;left:0;}
+.brand-shapes .c2{width:14px;height:14px;background:var(--ind);top:0;right:0;transform:rotate(45deg);}
+.brand-shapes .c3{width:16px;height:16px;background:var(--obs);bottom:0;left:2px;clip-path:polygon(0 100%,100% 100%,0 0);}
+.brand-shapes .c4{width:14px;height:14px;border-radius:50% 50% 0 0;background:var(--act);bottom:0;right:0;}
+.brand-title{font-family:var(--font-display);font-weight:700;font-size:15px;line-height:1.25;color:#fff;}
+.brand-sub{font-size:11.5px;color:#B7B2A6;font-family:var(--font-mono);letter-spacing:.03em;}
+
+.navlist{list-style:none;margin:0;padding:8px 12px;}
+.navlist .navgroup-label{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:#8A8578;padding:14px 10px 6px;
+}
+.navlist a{
+  display:block;
+  padding:7px 10px;
+  border-radius:8px;
+  color:#D8D4C8;
+  text-decoration:none;
+  font-size:13.5px;
+  font-family:var(--font-display);
+  transition:background .15s, color .15s;
+  border-left:2px solid transparent;
+}
+.navlist a:hover{background:#2c2923;color:#fff;}
+.navlist a.active{background:#2c2923;color:#fff;border-left-color:var(--ind);}
+.navlist a.sub{padding-left:22px;font-size:12.5px;color:#ACA79A;}
+
+.progress-wrap{
+  position:sticky;top:0;height:3px;background:#3a362f;z-index:5;
+}
+.progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--pos),var(--ind),var(--obs),var(--act));transition:width .1s;}
+
+/* ---------- Main content ---------- */
+main{flex:1;min-width:0;}
+.topbar{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 40px;
+  background:rgba(247,244,236,.88);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-title{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.03em;}
+.controls{display:flex;gap:8px;align-items:center;}
+.btn{
+  font-family:var(--font-display);font-weight:600;font-size:12.5px;
+  border:1px solid var(--line);background:var(--paper-raised);color:var(--ink);
+  padding:7px 12px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
+}
+.btn:hover{border-color:var(--ink);}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);}
+.lang-toggle{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+.lang-toggle button{
+  font-family:var(--font-mono);font-size:12px;font-weight:600;padding:7px 12px;border:none;background:var(--paper-raised);cursor:pointer;color:var(--ink-soft);
+}
+.lang-toggle button.on{background:var(--ink);color:#fff;}
+
+.content-wrap{max-width:880px;margin:0 auto;padding:0 40px 120px;}
+
+/* ---------- Hero ---------- */
+.hero{padding:70px 0 50px;position:relative;}
+.hero-shapes{position:absolute;right:-10px;top:10px;display:flex;gap:6px;opacity:.9;}
+.shape{width:38px;height:38px;}
+.shape.circle{border-radius:50%;background:var(--pos);}
+.shape.tri{background:var(--ind);clip-path:polygon(0 100%,100% 100%,0 0);}
+.shape.half{border-radius:50% 50% 0 0;background:var(--obs);}
+.shape.square{background:var(--act);}
+.eyebrow{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:14px;}
+h1.hero-title{
+  font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1.05;margin:0 0 18px;max-width:11ch;
+}
+.hero-desc{font-size:19px;color:var(--ink-soft);max-width:60ch;margin:0 0 26px;}
+.hero-meta{display:flex;gap:22px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:16px;}
+.hero-meta b{color:var(--ink);}
+
+/* ---------- Section chrome ---------- */
+section.block{padding:56px 0;border-top:1px solid var(--line);scroll-margin-top:70px;}
+section.block:first-of-type{border-top:none;}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;margin-bottom:16px;
+}
+h2{font-family:var(--font-display);font-weight:700;font-size:30px;margin:0 0 18px;letter-spacing:-.01em;}
+h3{font-family:var(--font-display);font-weight:600;font-size:20px;margin:28px 0 10px;}
+p{margin:0 0 16px;color:var(--ink);}
+.lede{font-size:19px;color:var(--ink-soft);}
+ul.plain,ol.plain{padding-left:22px;margin:0 0 16px;}
+ul.plain li,ol.plain li{margin-bottom:8px;}
+figure.photo{margin:22px 0;}
+figure.photo img{width:100%;border-radius:var(--radius);display:block;}
+figcaption{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-soft);margin-top:8px;}
+
+.callout{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;margin:20px 0;
+}
+.callout.warn{border-color:var(--pos);background:var(--pos-bg);}
+.callout-title{font-family:var(--font-display);font-weight:700;font-size:14px;margin-bottom:8px;display:flex;gap:8px;align-items:center;}
+
+/* condition checklist */
+.cond-list{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.cond-list li{
+  display:flex;gap:12px;align-items:flex-start;background:var(--paper-raised);border:1px solid var(--line);
+  border-radius:10px;padding:12px 14px;
+}
+.cond-num{font-family:var(--font-mono);font-weight:700;color:var(--act);flex-shrink:0;}
+
+/* badges OBS/ACT/IND/POS */
+.badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--font-mono);font-weight:700;font-size:10px;letter-spacing:.02em;
+  width:auto;padding:2px 6px;border-radius:5px;color:#fff;margin-right:4px;
+}
+.badge.obs{background:var(--obs);} .badge.act{background:var(--act);} .badge.ind{background:var(--ind);} .badge.pos{background:var(--pos);}
+.badge-legend{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px;font-size:13px;font-family:var(--font-mono);}
+.badge-legend span{display:flex;align-items:center;gap:6px;}
+
+/* ---------- steps timeline ---------- */
+.steps-rail{display:flex;gap:8px;overflow-x:auto;margin:26px 0 10px;padding-bottom:8px;}
+.step-pill{
+  flex-shrink:0;font-family:var(--font-display);font-weight:600;font-size:13px;
+  padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink-soft);
+  cursor:pointer;background:var(--paper-raised);text-decoration:none;white-space:nowrap;
+}
+.step-pill.s1{border-color:var(--step1);} .step-pill.s2{border-color:var(--step2);}
+.step-pill.s3{border-color:var(--step3);} .step-pill.s4{border-color:var(--step4);} .step-pill.s5{border-color:var(--step5);}
+
+.step-block{
+  border-radius:18px;padding:30px 32px;margin:20px 0 36px;color:#fff;
+}
+.step-block.s1{background:var(--step1);} .step-block.s2{background:var(--step2);}
+.step-block.s3{background:var(--step3);} .step-block.s4{background:var(--step4);} .step-block.s5{background:var(--step5);}
+.step-block .step-num{font-family:var(--font-mono);font-size:13px;opacity:.85;letter-spacing:.08em;text-transform:uppercase;}
+.step-block h3{color:#fff;margin-top:6px;font-size:24px;}
+.step-block p{color:rgba(255,255,255,.92);}
+
+/* objectives grid (step1) */
+.obj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:20px 0;}
+.obj-card{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;padding:16px;
+  border-top:4px solid var(--ink);cursor:default;
+}
+.obj-card .n{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+.obj-card h4{font-family:var(--font-display);font-size:15px;margin:6px 0 0;}
+
+/* ---------- Objective selector (Step 2) ---------- */
+.selector-panel{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;padding:22px;margin:20px 0 30px;
+}
+.selector-hint{font-size:14px;color:var(--ink-soft);margin-bottom:14px;}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+.chip{
+  font-family:var(--font-display);font-weight:600;font-size:13px;
+  padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-soft);
+  transition:all .15s;
+}
+.chip[data-on="true"]{color:#fff;border-color:transparent;}
+.chip[data-obj="1"][data-on="true"]{background:var(--act);}
+.chip[data-obj="2"][data-on="true"]{background:var(--obs);}
+.chip[data-obj="3"][data-on="true"]{background:var(--ind);}
+.chip[data-obj="4"][data-on="true"]{background:var(--pos);}
+.chip[data-obj="5"][data-on="true"]{background:#7B5EA7;}
+.chip[data-obj="6"][data-on="true"]{background:#3A3733;}
+.chip-all{border-style:dashed;}
+#objTables{display:grid;gap:14px;}
+.objTable{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.objTable .objhead{
+  padding:12px 16px;font-family:var(--font-display);font-weight:700;font-size:15px;color:#fff;
+}
+.objTable .objbody{display:grid;grid-template-columns:1fr 1fr 1fr;}
+.objcol{padding:14px 16px;border-left:1px solid var(--line);}
+.objcol:first-child{border-left:none;}
+.objcol h5{font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin:0 0 10px;}
+.objcol ul{list-style:none;margin:0;padding:0;}
+.objcol li{font-size:13.5px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px dashed var(--line);}
+.objcol li:last-child{border-bottom:none;}
+.objcol .ex{color:var(--ink-soft);font-style:italic;font-size:12.5px;display:block;margin-top:3px;}
+@media (max-width:720px){.objTable .objbody{grid-template-columns:1fr;}.objcol{border-left:none;border-top:1px solid var(--line);}.objcol:first-child{border-top:none;}}
+
+/* ---------- tool table (step3) ---------- */
+.tool-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;}
+.tool-table th{
+  text-align:left;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;
+  color:var(--ink-soft);padding:10px 12px;border-bottom:2px solid var(--ink);
+}
+.tool-table td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;}
+.tool-table tr:hover td{background:var(--paper);}
+.app-link{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--font-mono);font-size:12.5px;font-weight:600;
+  color:var(--act);text-decoration:none;border:1px solid var(--act);
+  padding:3px 9px;border-radius:999px;background:var(--act-bg);
+  transition:background .15s, color .15s;white-space:nowrap;
+}
+.app-link:hover{background:var(--act);color:#fff;}
+
+/* tool cards step3 */
+.tool-cards{display:grid;gap:14px;margin:20px 0;}
+.tool-card{background:var(--paper-raised);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-left:5px solid var(--ink);}
+.tool-card h4{font-family:var(--font-display);margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px;}
+
+/* debrief phases */
+.phase-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px 0 8px;}
+.phase-btn{
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center;cursor:pointer;
+}
+.phase-btn .ic{font-size:22px;display:block;margin-bottom:6px;}
+.phase-btn .lb{font-family:var(--font-display);font-weight:600;font-size:12px;}
+.phase-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.phase-detail{background:var(--paper-raised);border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:14px;}
+@media (max-width:700px){.phase-rail{grid-template-columns:repeat(3,1fr);}}
+
+/* quote */
+.quote-example{
+  background:var(--ind-bg);border-left:4px solid var(--ind);padding:12px 16px;border-radius:0 8px 8px 0;
+  font-style:italic;margin:14px 0;font-size:14.5px;
+}
+
+/* glossary */
+.gloss-search{
+  width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:10px;font-family:var(--font-body);font-size:15px;margin-bottom:18px;background:#fff;
+}
+.gloss-list{display:grid;gap:2px;}
+.gloss-item{padding:14px 4px;border-bottom:1px solid var(--line);}
+.gloss-term{font-family:var(--font-display);font-weight:700;font-size:15.5px;}
+.gloss-def{color:var(--ink-soft);font-size:14.5px;margin-top:4px;}
+
+/* appendix forms */
+.appendix-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;}
+.app-tab{
+  font-family:var(--font-mono);font-size:12.5px;font-weight:600;padding:8px 13px;border-radius:8px;border:1px solid var(--line);
+  background:#fff;cursor:pointer;color:var(--ink-soft);
+}
+.app-tab.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+.app-panel{display:none;}
+.app-panel.active{display:block;}
+.form-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;}
+.form-title{font-family:var(--font-display);font-weight:700;font-size:19px;margin-bottom:4px;}
+.form-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:20px;font-family:var(--font-mono);}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.field{display:flex;flex-direction:column;gap:5px;}
+.field label{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-soft);}
+.field input,.field textarea,.field select{
+  border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:var(--font-body);font-size:14.5px;background:var(--paper);
+}
+.field textarea{min-height:70px;resize:vertical;}
+.mini-table{width:100%;border-collapse:collapse;margin-top:6px;}
+.mini-table th,.mini-table td{border:1px solid var(--line);padding:7px;font-size:13px;}
+.mini-table th{background:var(--paper);font-family:var(--font-mono);font-weight:600;font-size:11px;}
+.mini-table input,.mini-table textarea{border:none;width:100%;padding:4px;font-family:var(--font-body);background:transparent;}
+@media print{
+  .sidebar,.topbar,.no-print{display:none !important;}
+  .content-wrap{max-width:100%;padding:0;}
+  main{width:100%;}
+}
+@media (max-width:960px){
+  .sidebar{position:fixed;left:-300px;transition:left .2s;box-shadow:0 0 40px rgba(0,0,0,.3);}
+  .sidebar.open{left:0;}
+  .content-wrap{padding:0 20px 100px;}
+  .topbar{padding:10px 16px;}
+  .field-row{grid-template-columns:1fr;}
+}
+.menu-btn{display:none;}
+@media (max-width:960px){.menu-btn{display:inline-flex;}}
+
+footer.book-footer{
+  border-top:1px solid var(--line);padding:40px 0 80px;text-align:center;color:var(--ink-soft);font-size:13px;font-family:var(--font-mono);
+}
+a.inline-link{color:var(--act);}
+</style>
+</head>
+<body data-lang="en">
+<div class="app">
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="brand">
+      <div class="brand-mark">
+        <div class="brand-shapes"><span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div>
+        <div>
+          <div class="brand-title i18n" data-en="Observation Manual" data-th="คู่มือการสังเกตการณ์">Observation Manual</div>
+        </div>
+      </div>
+      <div class="brand-sub i18n" data-en="for Collective Serious Games — ComMod/CIRAD 2020" data-th="สำหรับเกมจำลองสถานการณ์แบบกลุ่ม — ComMod/CIRAD 2020">for Collective Serious Games — ComMod/CIRAD 2020</div>
+    </div>
+    <ul class="navlist" id="navlist">
+      <li><a href="#cover" class="i18n" data-en="Cover" data-th="หน้าปก">Cover</a></li>
+      <li class="navgroup-label i18n" data-en="Framing" data-th="กรอบแนวคิด">Framing</li>
+      <li><a href="#what-games" class="i18n" data-en="What serious games?" data-th="เกมจำลองสถานการณ์คืออะไร">What serious games?</a></li>
+      <li><a href="#context" class="i18n" data-en="When to use this manual" data-th="บริบทการใช้คู่มือ">When to use this manual</a></li>
+      <li><a href="#ethics" class="i18n" data-en="Ethics &amp; legal note" data-th="จริยธรรมและกฎหมาย">Ethics &amp; legal note</a></li>
+      <li><a href="#why" class="i18n" data-en="Why observe?" data-th="ทำไมต้องสังเกตการณ์">Why observe?</a></li>
+      <li><a href="#data-types" class="i18n" data-en="What data?" data-th="ข้อมูลแบบใดบ้าง">What data?</a></li>
+      <li><a href="#equipment" class="i18n" data-en="Equipment" data-th="อุปกรณ์">Equipment</a></li>
+      <li><a href="#roles" class="i18n" data-en="Who observes?" data-th="ใครเป็นผู้สังเกตการณ์">Who observes?</a></li>
+      <li><a href="#posture" class="i18n" data-en="Observer posture" data-th="ท่าทีของผู้สังเกตการณ์">Observer posture</a></li>
+      <li><a href="#when" class="i18n" data-en="When to observe" data-th="สังเกตการณ์เมื่อใด">When to observe</a></li>
+      <li class="navgroup-label i18n" data-en="5-Step Protocol" data-th="โพรโทคอล 5 ขั้นตอน">5-Step Protocol</li>
+      <li><a href="#step1" class="i18n" data-en="Step 1 — Objectives" data-th="ขั้น 1 — วัตถุประสงค์">Step 1 — Objectives</a></li>
+      <li><a href="#step2" class="i18n" data-en="Step 2 — Elements (interactive)" data-th="ขั้น 2 — สิ่งที่ต้องสังเกต (โต้ตอบได้)">Step 2 — Elements (interactive)</a></li>
+      <li><a href="#step3" class="i18n" data-en="Step 3 — Tools" data-th="ขั้น 3 — เครื่องมือ">Step 3 — Tools</a></li>
+      <li><a href="#step4" class="i18n" data-en="Step 4 — Collect data" data-th="ขั้น 4 — เก็บข้อมูล">Step 4 — Collect data</a></li>
+      <li><a href="#step5" class="i18n" data-en="Step 5 — Mobilise data" data-th="ขั้น 5 — นำข้อมูลไปใช้">Step 5 — Mobilise data</a></li>
+      <li><a href="#debrief" class="i18n" data-en="Debriefing (5 phases)" data-th="การสรุปบทเรียน (5 ระยะ)">Debriefing (5 phases)</a></li>
+      <li class="navgroup-label i18n" data-en="Reference" data-th="ภาคอ้างอิง">Reference</li>
+      <li><a href="#further" class="i18n" data-en="To go further" data-th="ศึกษาเพิ่มเติม">To go further</a></li>
+      <li><a href="#appendices" class="i18n" data-en="Appendices (fillable)" data-th="ภาคผนวก (กรอกได้)">Appendices (fillable)</a></li>
+      <li><a href="#glossary" class="i18n" data-en="Glossary" data-th="อภิธานศัพท์">Glossary</a></li>
+      <li><a href="#biblio" class="i18n" data-en="Bibliography" data-th="บรรณานุกรม">Bibliography</a></li>
+    </ul>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="btn menu-btn no-print" id="menuBtn">☰</button>
+        <span class="topbar-title i18n" data-en="ComMod · Observation Manual · Interactive Edition" data-th="ComMod · คู่มือการสังเกตการณ์ · ฉบับโต้ตอบ">ComMod · Observation Manual · Interactive Edition</span>
+      </div>
+      <div class="controls no-print">
+        <div class="lang-toggle">
+          <button id="btnEn" class="on">EN</button>
+          <button id="btnTh">TH</button>
+        </div>
+        <button class="btn" id="printBtn">🖨️ <span class="i18n" data-en="Print" data-th="พิมพ์">Print</span></button>
+      </div>
+    </div>
+
+    <div class="content-wrap">
+      <!-- COVER / HERO -->
+      <section class="hero" id="cover">
+        <div class="hero-shapes"><div class="shape circle"></div><div class="shape tri"></div><div class="shape half"></div><div class="shape square"></div></div>
+        <div class="eyebrow i18n" data-en="Interactive Edition · CC BY-NC-SA" data-th="ฉบับโต้ตอบ · CC BY-NC-SA">Interactive Edition · CC BY-NC-SA</div>
+        <h1 class="hero-title i18n" data-en="Observation manual for collective serious games" data-th="คู่มือการสังเกตการณ์เกมจำลองสถานการณ์แบบกลุ่ม">Observation manual for collective serious games</h1>
+        <p class="hero-desc i18n" data-en="A simple, intuitive five-step protocol to design an observation system for a role-playing / serious-game session — built from years of field practice by the ComMod group." data-th="โพรโทคอลการสังเกตการณ์ 5 ขั้นตอนที่เรียบง่ายและใช้งานง่าย สำหรับออกแบบระบบสังเกตการณ์เซสชันเกมสวมบทบาท/เกมจำลองสถานการณ์ กลั่นกรองจากประสบการณ์ภาคสนามหลายปีของกลุ่ม ComMod">A simple, intuitive five-step protocol to design an observation system for a role-playing / serious-game session — built from years of field practice by the ComMod group.</p>
+        <div class="hero-meta">
+          <span><b class="i18n" data-en="Authors" data-th="ผู้เขียน">Authors</b>: William's Daré, Emeline Hassenforder, Anne Dray</span>
+          <span><b class="i18n" data-en="Publisher" data-th="สำนักพิมพ์">Publisher</b>: CIRAD / ComMod, 2020</span>
+          <span><b class="i18n" data-en="License" data-th="สัญญาอนุญาต">License</b>: CC BY-NC-SA</span>
+          <span><b>ISBN</b> 978-2-87614-765-2</span>
+        </div>
+      </section>
+
+      <!-- ===== FRAMING ===== -->
+      <section class="block" id="what-games">
+        <span class="kicker" style="background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);">Framing · p.11</span>
+        <h2 class="i18n" data-en="What serious games are we talking about?" data-th="เกมจำลองสถานการณ์แบบใดที่คู่มือนี้พูดถึง?">What serious games are we talking about?</h2>
+        <p class="i18n" data-en="Debates about the definition of a 'serious game' have stimulated the scientific community for almost 50 years (Crookall, 2010). In this manual we use a simple definition:" data-th="ข้อถกเถียงเกี่ยวกับนิยามของ 'เกมจำลองสถานการณ์' (serious game) เป็นประเด็นที่แวดวงวิชาการถกเถียงกันมาเกือบ 50 ปี (Crookall, 2010) คู่มือเล่มนี้ใช้นิยามอย่างง่ายว่า:">Debates about the definition of a 'serious game' have stimulated the scientific community for almost 50 years (Crookall, 2010). In this manual we use a simple definition:</p>
+        <div class="callout">
+          <p style="margin:0;font-style:italic;" class="i18n" data-en="“An application (computerised or not) that combines serious aspects (teaching, learning, communication, marketing and information) and playful aspects.” — Alvarez, 2007; Schmoll, 2011" data-th="“แอปพลิเคชัน (ไม่ว่าจะใช้คอมพิวเตอร์หรือไม่ก็ตาม) ที่ผสานแง่มุมที่จริงจัง (การสอน การเรียนรู้ การสื่อสาร การตลาด และข้อมูล) เข้ากับแง่มุมที่สนุกสนาน” — Alvarez, 2007; Schmoll, 2011">“An application (computerised or not) that combines serious aspects (teaching, learning, communication, marketing and information) and playful aspects.” — Alvarez, 2007; Schmoll, 2011</p>
+        </div>
+        <p class="i18n" data-en="The ComMod group mainly uses serious games as computer simulations and/or role-playing games that represent socio-ecosystem dynamics (forest, watershed, livestock, fisheries...). Around a game board or a computer, several players interact and seek a solution to system problems (deforestation, poverty, water quality...) by learning together, coordinating and making collective decisions." data-th="กลุ่ม ComMod ใช้เกมจำลองสถานการณ์ในรูปแบบการจำลองด้วยคอมพิวเตอร์และ/หรือเกมสวมบทบาทเป็นหลัก เพื่อจำลองพลวัตของระบบนิเวศ-สังคม (ป่าไม้ ลุ่มน้ำ ปศุสัตว์ ประมง ฯลฯ) ผู้เล่นหลายคนจะโต้ตอบกันรอบกระดานเกมหรือคอมพิวเตอร์ เพื่อร่วมกันหาทางแก้ปัญหาของระบบ (การตัดไม้ทำลายป่า ความยากจน คุณภาพน้ำ ฯลฯ) ผ่านการเรียนรู้ร่วมกัน การประสานงาน และการตัดสินใจร่วมกัน">The ComMod group mainly uses serious games as computer simulations and/or role-playing games that represent socio-ecosystem dynamics (forest, watershed, livestock, fisheries...). Around a game board or a computer, several players interact and seek a solution to system problems (deforestation, poverty, water quality...) by learning together, coordinating and making collective decisions.</p>
+      </section>
+
+      <section class="block" id="context">
+        <h2 class="i18n" data-en="In what context should this manual be used?" data-th="คู่มือนี้ควรใช้ในบริบทใด?">In what context should this manual be used?</h2>
+        <p class="i18n" data-en="This manual is about observing players and their interactions during a serious-game session that meets the following five conditions:" data-th="คู่มือนี้ว่าด้วยการสังเกตการณ์ผู้เล่นและปฏิสัมพันธ์ระหว่างเซสชันเกมจำลองสถานการณ์ ที่เข้าเงื่อนไขทั้ง 5 ข้อต่อไปนี้:">This manual is about observing players and their interactions during a serious-game session that meets the following five conditions:</p>
+        <ul class="cond-list">
+          <li><span class="cond-num">1</span><span class="i18n" data-en="The session uses a game already created, referring — more or less abstractly — to a given system (a real situation involving human-nature interactions: pastoralism, farmland, urban gardens, multi-use water management...)." data-th="เซสชันใช้เกมที่สร้างไว้แล้ว ซึ่งอ้างอิงถึงระบบหนึ่ง ๆ (สถานการณ์จริงที่เกี่ยวข้องกับปฏิสัมพันธ์ระหว่างมนุษย์กับธรรมชาติ เช่น การเลี้ยงสัตว์ ที่ดินเกษตร สวนในเมือง การจัดการน้ำแบบหลายประโยชน์ใช้สอย) ไม่ว่าจะเป็นการอ้างอิงแบบเป็นรูปธรรมหรือเป็นนามธรรม">The session uses a game already created, referring — more or less abstractly — to a given system (a real situation involving human-nature interactions: pastoralism, farmland, urban gardens, multi-use water management...).</span></li>
+          <li><span class="cond-num">2</span><span class="i18n" data-en="There is more than one player in the room." data-th="มีผู้เล่นมากกว่าหนึ่งคนในห้อง">There is more than one player in the room.</span></li>
+          <li><span class="cond-num">3</span><span class="i18n" data-en="At least one facilitator is present to facilitate interactions between players." data-th="มีผู้อำนวยความสะดวก (facilitator) อย่างน้อยหนึ่งคนคอยช่วยให้เกิดปฏิสัมพันธ์ระหว่างผู้เล่น">At least one facilitator is present to facilitate interactions between players.</span></li>
+          <li><span class="cond-num">4</span><span class="i18n" data-en="The session follows the structure: Briefing → Game Turns → Debriefing." data-th="เซสชันดำเนินตามโครงสร้าง: การชี้แจง (Briefing) → รอบเล่นเกม (Game Turns) → การสรุปบทเรียน (Debriefing)">The session follows the structure: Briefing → Game Turns → Debriefing.</span></li>
+          <li><span class="cond-num">5</span><span class="i18n" data-en="Beyond being playful, the session aims to produce effects related to the system (new knowledge, conflict resolution, value change, new practices, improved biodiversity...)." data-th="นอกเหนือจากความสนุกสนานแล้ว เซสชันมีเป้าหมายเพื่อสร้างผลลัพธ์ที่เกี่ยวข้องกับระบบ (ความรู้ใหม่ การแก้ไขความขัดแย้ง การเปลี่ยนแปลงค่านิยม แนวปฏิบัติใหม่ ความหลากหลายทางชีวภาพที่ดีขึ้น ฯลฯ)">Beyond being playful, the session aims to produce effects related to the system (new knowledge, conflict resolution, value change, new practices, improved biodiversity...).</span></li>
+        </ul>
+        <p class="i18n" data-en="If this is not your case, this manual may not meet your expectations." data-th="หากสถานการณ์ของคุณไม่ตรงกับเงื่อนไขข้างต้น คู่มือนี้อาจไม่ตอบโจทย์การใช้งานของคุณ">If this is not your case, this manual may not meet your expectations.</p>
+      </section>
+
+      <section class="block" id="ethics">
+        <h2 class="i18n" data-en="Preliminary note on ethical &amp; legal aspects of data collection" data-th="ข้อสังเกตเบื้องต้นด้านจริยธรรมและกฎหมายในการเก็บข้อมูล">Preliminary note on ethical &amp; legal aspects of data collection</h2>
+        <div class="callout warn">
+          <div class="callout-title">⚠ <span class="i18n" data-en="Check your legal obligations first" data-th="ตรวจสอบข้อผูกพันทางกฎหมายก่อนเสมอ">Check your legal obligations first</span></div>
+          <p class="i18n" data-en="Since serious games involve real people, check which legislation and data-protection rules apply to you, the participants, and your work — especially regarding image rights (filming/photographing) and the collection/use of personal or socio-demographic data." data-th="เนื่องจากเกมจำลองสถานการณ์เกี่ยวข้องกับบุคคลจริง จึงต้องตรวจสอบกฎหมายและกฎการคุ้มครองข้อมูลที่บังคับใช้กับตัวคุณ ผู้เข้าร่วม และงานของคุณ โดยเฉพาะเรื่องสิทธิในภาพ (การถ่ายภาพ/วิดีโอ) และการเก็บ/ใช้ข้อมูลส่วนบุคคลหรือข้อมูลประชากรศาสตร์">Since serious games involve real people, check which legislation and data-protection rules apply to you, the participants, and your work — especially regarding image rights (filming/photographing) and the collection/use of personal or socio-demographic data.</p>
+          <p style="margin:0;" class="i18n" data-en="Be clear and transparent with participants: specify the objectives of observation, the legal basis used, who is responsible for the analysis, who may access the data, its nature/sensitivity, retention time, and security measures." data-th="ต้องชี้แจงกับผู้เข้าร่วมอย่างชัดเจนและโปร่งใส: ระบุวัตถุประสงค์ของการสังเกตการณ์ ฐานทางกฎหมายที่ใช้ ผู้รับผิดชอบการวิเคราะห์ ผู้ที่เข้าถึงข้อมูลได้ ลักษณะ/ความอ่อนไหวของข้อมูล ระยะเวลาการเก็บรักษา และมาตรการรักษาความปลอดภัย">Be clear and transparent with participants: specify the objectives of observation, the legal basis used, who is responsible for the analysis, who may access the data, its nature/sensitivity, retention time, and security measures.</p>
+        </div>
+      </section>
+
+      <section class="block" id="why">
+        <h2 class="i18n" data-en="Why observe a serious-game session?" data-th="ทำไมต้องสังเกตการณ์เซสชันเกมจำลองสถานการณ์?">Why observe a serious-game session?</h2>
+        <p class="i18n" data-en="Serious games are intended to produce effects on participants — changes in practice, new knowledge. Observation allows the collection of data used to:" data-th="เกมจำลองสถานการณ์มีเป้าหมายเพื่อสร้างผลลัพธ์ต่อผู้เข้าร่วม เช่น การเปลี่ยนแนวปฏิบัติหรือความรู้ใหม่ การสังเกตการณ์ช่วยให้เก็บข้อมูลเพื่อ:">Serious games are intended to produce effects on participants — changes in practice, new knowledge. Observation allows the collection of data used to:</p>
+        <ul class="plain">
+          <li class="i18n" data-en="Characterise the game session (date, place, number of participants...)" data-th="อธิบายลักษณะของเซสชันเกม (วันที่ สถานที่ จำนวนผู้เข้าร่วม ฯลฯ)">Characterise the game session (date, place, number of participants...)</li>
+          <li class="i18n" data-en="Report on the facilitator's influence on the game and players" data-th="รายงานอิทธิพลของผู้อำนวยความสะดวกที่มีต่อเกมและผู้เล่น">Report on the facilitator's influence on the game and players</li>
+          <li class="i18n" data-en="Understand the evolution of players' behaviours and relationships" data-th="ทำความเข้าใจพัฒนาการของพฤติกรรมและความสัมพันธ์ระหว่างผู้เล่น">Understand the evolution of players' behaviours and relationships</li>
+          <li class="i18n" data-en="Enrich and contextualise the debriefing" data-th="เสริมเนื้อหาและบริบทให้กับการสรุปบทเรียน (debriefing)">Enrich and contextualise the debriefing</li>
+          <li class="i18n" data-en="Evaluate the effects of participating (learning, practice, relationships...)" data-th="ประเมินผลลัพธ์ของการเข้าร่วม (การเรียนรู้ แนวปฏิบัติ ความสัมพันธ์ ฯลฯ)">Evaluate the effects of participating (learning, practice, relationships...)</li>
+          <li class="i18n" data-en="Perform statistical analysis and/or session comparison" data-th="ทำการวิเคราะห์ทางสถิติและ/หรือเปรียบเทียบระหว่างเซสชัน">Perform statistical analysis and/or session comparison</li>
+        </ul>
+      </section>
+
+      <section class="block" id="data-types">
+        <h2 class="i18n" data-en="What data are we talking about?" data-th="ข้อมูลที่พูดถึงคือแบบใด?">What data are we talking about?</h2>
+        <p class="i18n" data-en="Data are of different kinds: qualitative (verbal and non-verbal) and quantitative (indicators)." data-th="ข้อมูลแบ่งได้หลายประเภท: เชิงคุณภาพ (คำพูดและอวัจนภาษา) และเชิงปริมาณ (ตัวชี้วัด)">Data are of different kinds: qualitative (verbal and non-verbal) and quantitative (indicators).</p>
+        <div class="tool-cards">
+          <div class="tool-card" style="border-left-color:var(--obs);">
+            <h4><span class="badge obs">VERBAL</span> <span class="i18n" data-en="Verbatim &amp; synthetic notes" data-th="คำพูดต้นฉบับ &amp; บันทึกสรุป">Verbatim &amp; synthetic notes</span></h4>
+            <p style="margin:0;" class="i18n" data-en="Verbatim = a complete reproduction of what players say (e.g. “You can't do this!”). Synthetic notes = summaries of an observed event (e.g. “The players decide to create a committee” — without recording the whole discussion)." data-th="Verbatim = การจดบันทึกคำพูดของผู้เล่นแบบคำต่อคำ (เช่น “คุณทำแบบนี้ไม่ได้!”) บันทึกสรุป (synthetic notes) = การสรุปเหตุการณ์ที่สังเกตเห็น (เช่น “ผู้เล่นตัดสินใจตั้งคณะกรรมการ” โดยไม่ต้องจดบทสนทนาทั้งหมด)">Verbatim = a complete reproduction of what players say (e.g. “You can't do this!”). Synthetic notes = summaries of an observed event (e.g. “The players decide to create a committee” — without recording the whole discussion).</p>
+          </div>
+          <div class="tool-card" style="border-left-color:var(--act);">
+            <h4><span class="badge act">NON-VERBAL</span> <span class="i18n" data-en="Body language" data-th="ภาษากาย">Body language</span></h4>
+            <p style="margin:0;" class="i18n" data-en="Physical attitudes, facial expression, gestures, clothing, tone of voice: looking, smiling, yawning, nodding, leaving the room, standing in the centre of the group, pointing, whispering, shouting..." data-th="ท่าทางร่างกาย สีหน้า ท่าทางมือ การแต่งกาย น้ำเสียง เช่น การมอง ยิ้ม หาว พยักหน้า เดินออกจากห้อง ยืนกลางกลุ่ม ชี้นิ้ว กระซิบ ตะโกน ฯลฯ">Physical attitudes, facial expression, gestures, clothing, tone of voice: looking, smiling, yawning, nodding, leaving the room, standing in the centre of the group, pointing, whispering, shouting...</p>
+          </div>
+          <div class="tool-card" style="border-left-color:var(--ind);">
+            <h4><span class="badge ind">QUANTITATIVE</span> <span class="i18n" data-en="Indicators" data-th="ตัวชี้วัด">Indicators</span></h4>
+            <p style="margin:0;" class="i18n" data-en="Numbers giving information about the value of a quantity: state of a resource, money obtained by players, number of times a word or gesture is used..." data-th="ตัวเลขที่บอกค่าของปริมาณสิ่งใดสิ่งหนึ่ง เช่น สถานะของทรัพยากร เงินที่ผู้เล่นได้รับ จำนวนครั้งที่ใช้คำหรือท่าทางหนึ่ง ๆ ฯลฯ">Numbers giving information about the value of a quantity: state of a resource, money obtained by players, number of times a word or gesture is used...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="equipment">
+        <h2 class="i18n" data-en="What equipment should I use to observe?" data-th="ควรใช้อุปกรณ์ใดในการสังเกตการณ์?">What equipment should I use to observe?</h2>
+        <p class="i18n" data-en="Different materials can be used to collect data, continuously (video, audio) or discreetly (photos, notes, computer input): picture, video, audio, handwritten notes, computer data entry." data-th="สามารถใช้อุปกรณ์หลายรูปแบบในการเก็บข้อมูล ทั้งแบบต่อเนื่อง (วิดีโอ เสียง) หรือแบบไม่รบกวนบรรยากาศ (ภาพถ่าย บันทึกลายมือ การป้อนข้อมูลในคอมพิวเตอร์): ภาพถ่าย วิดีโอ เสียงบันทึก บันทึกลายมือ และการป้อนข้อมูลคอมพิวเตอร์">Different materials can be used to collect data, continuously (video, audio) or discreetly (photos, notes, computer input): picture, video, audio, handwritten notes, computer data entry.</p>
+      </section>
+
+      <section class="block" id="roles">
+        <h2 class="i18n" data-en="Who is observing?" data-th="ใครคือผู้สังเกตการณ์?">Who is observing?</h2>
+        <p class="i18n" data-en="A game session involves different roles. Observation is mainly carried out by the observer, but players, facilitator(s) and technician(s) may also participate in data collection. Depending on resources, one person may hold several roles." data-th="เซสชันเกมหนึ่งเกี่ยวข้องกับบทบาทหลายอย่าง การสังเกตการณ์หลักดำเนินการโดยผู้สังเกตการณ์ แต่ผู้เล่น ผู้อำนวยความสะดวก และช่างเทคนิคก็สามารถมีส่วนร่วมในการเก็บข้อมูลได้เช่นกัน ขึ้นอยู่กับทรัพยากรที่มี บุคคลเดียวอาจรับผิดชอบหลายบทบาทพร้อมกันได้">A game session involves different roles. Observation is mainly carried out by the observer, but players, facilitator(s) and technician(s) may also participate in data collection. Depending on resources, one person may hold several roles.</p>
+        <div class="tool-cards">
+          <div class="tool-card"><h4 class="i18n" data-en="🎲 Facilitator" data-th="🎲 ผู้อำนวยความสะดวก">🎲 Facilitator</h4><p style="margin:0" class="i18n" data-en="Hosts the session, presents rules, organises play, encourages dialogue, maintains the playful atmosphere — the 'master of the game'." data-th="เป็นเจ้าภาพของเซสชัน นำเสนอกติกา จัดการการเล่น กระตุ้นบทสนทนา และรักษาบรรยากาศสนุกสนาน — เปรียบเสมือน 'เจ้าของเกม'">Hosts the session, presents rules, organises play, encourages dialogue, maintains the playful atmosphere — the 'master of the game'.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🙋 Players" data-th="🙋 ผู้เล่น">🙋 Players</h4><p style="margin:0" class="i18n" data-en="Participants active during the game rounds." data-th="ผู้เข้าร่วมที่มีบทบาทเชิงรุกระหว่างรอบการเล่นเกม">Participants active during the game rounds.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="👁 Observer" data-th="👁 ผู้สังเกตการณ์">👁 Observer</h4><p style="margin:0" class="i18n" data-en="Collects data on the session and feeds observed elements into the debriefing; may also facilitate it." data-th="เก็บข้อมูลของเซสชันและนำสิ่งที่สังเกตได้ไปใช้ในขั้นตอนการสรุปบทเรียน อาจทำหน้าที่นำการสรุปบทเรียนด้วยก็ได้">Collects data on the session and feeds observed elements into the debriefing; may also facilitate it.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🎥 Technician" data-th="🎥 ช่างเทคนิค">🎥 Technician</h4><p style="margin:0" class="i18n" data-en="Handles technical recording of players' actions — software, photos, videos." data-th="ดูแลการบันทึกทางเทคนิคของการกระทำของผู้เล่น เช่น ซอฟต์แวร์ ภาพถ่าย วิดีโอ">Handles technical recording of players' actions — software, photos, videos.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="posture">
+        <h2 class="i18n" data-en="What posture is appropriate for the observer?" data-th="ผู้สังเกตการณ์ควรมีท่าทีอย่างไร?">What posture is appropriate for the observer?</h2>
+        <p class="i18n" data-en="A suitable posture is that of observer-as-participant or participant-as-observer — in both cases, observers make their role transparent to other players (Jankowski 2012, based on Gold 1958 &amp; Adler &amp; Adler 1987)." data-th="ท่าทีที่เหมาะสมของผู้สังเกตการณ์คือแบบ 'ผู้สังเกตการณ์ในฐานะผู้เข้าร่วม' หรือ 'ผู้เข้าร่วมในฐานะผู้สังเกตการณ์' — ทั้งสองแบบผู้สังเกตการณ์ต้องเปิดเผยบทบาทของตนต่อผู้เล่นคนอื่นอย่างโปร่งใส (Jankowski 2012 อ้างอิงจาก Gold 1958 และ Adler &amp; Adler 1987)">A suitable posture is that of observer-as-participant or participant-as-observer — in both cases, observers make their role transparent to other players (Jankowski 2012, based on Gold 1958 &amp; Adler &amp; Adler 1987).</p>
+        <div class="tool-cards">
+          <div class="tool-card" style="border-left-color:var(--pos)"><h4 class="i18n" data-en="Complete participant" data-th="ผู้เข้าร่วมแบบเต็มตัว">Complete participant</h4><p style="margin:0" class="i18n" data-en="Hides observer role from the group. Risk: questionable ethics, lack of objectivity, mistrust." data-th="ปิดบังบทบาทผู้สังเกตการณ์จากกลุ่ม ความเสี่ยง: จริยธรรมที่น่ากังขา ขาดความเป็นกลาง และความไม่ไว้วางใจ">Hides observer role from the group. Risk: questionable ethics, lack of objectivity, mistrust.</p></div>
+          <div class="tool-card" style="border-left-color:var(--obs)"><h4 class="i18n" data-en="Participant-as-observer ✓" data-th="ผู้เข้าร่วมในฐานะผู้สังเกตการณ์ ✓">Participant-as-observer ✓</h4><p style="margin:0" class="i18n" data-en="Member of the group who also plays. The group knows observation is happening. Recommended." data-th="เป็นสมาชิกของกลุ่มที่เล่นเกมด้วย กลุ่มรับรู้ว่ามีการสังเกตการณ์เกิดขึ้น — แนวทางที่แนะนำ">Member of the group who also plays. The group knows observation is happening. Recommended.</p></div>
+          <div class="tool-card" style="border-left-color:var(--act)"><h4 class="i18n" data-en="Observer-as-participant ✓" data-th="ผู้สังเกตการณ์ในฐานะผู้เข้าร่วม ✓">Observer-as-participant ✓</h4><p style="margin:0" class="i18n" data-en="Not a group member; main role is collecting data. Players know they're observed. Recommended." data-th="ไม่ใช่สมาชิกของกลุ่ม บทบาทหลักคือการเก็บข้อมูล ผู้เล่นรับรู้ว่าตนถูกสังเกตการณ์ — แนวทางที่แนะนำ">Not a group member; main role is collecting data. Players know they're observed. Recommended.</p></div>
+          <div class="tool-card" style="border-left-color:var(--pos)"><h4 class="i18n" data-en="Complete observer" data-th="ผู้สังเกตการณ์แบบเต็มตัว">Complete observer</h4><p style="margin:0" class="i18n" data-en="Not a group member; players unaware they're observed. Risk: questionable ethics." data-th="ไม่ใช่สมาชิกของกลุ่ม ผู้เล่นไม่รู้ตัวว่าถูกสังเกตการณ์ ความเสี่ยง: จริยธรรมที่น่ากังขา">Not a group member; players unaware they're observed. Risk: questionable ethics.</p></div>
+        </div>
+      </section>
+
+      <section class="block" id="when">
+        <h2 class="i18n" data-en="When to observe?" data-th="สังเกตการณ์เมื่อใด?">When to observe?</h2>
+        <p class="i18n" data-en="Observation starts at the beginning of the session (briefing) and continues until participants leave (end of debriefing). The nature of collected data varies with the moment:" data-th="การสังเกตการณ์เริ่มตั้งแต่ต้นเซสชัน (การชี้แจง) และดำเนินต่อไปจนผู้เข้าร่วมออกจากสถานที่ (สิ้นสุดการสรุปบทเรียน) ลักษณะของข้อมูลที่เก็บจะแตกต่างกันไปตามช่วงเวลา:">Observation starts at the beginning of the session (briefing) and continues until participants leave (end of debriefing). The nature of collected data varies with the moment:</p>
+        <div class="phase-rail" style="grid-template-columns:repeat(3,1fr);">
+          <div class="phase-btn" style="cursor:default;"><span class="ic">📋</span><span class="lb i18n" data-en="Briefing" data-th="ชี้แจง">Briefing</span></div>
+          <div class="phase-btn" style="cursor:default;"><span class="ic">🎮</span><span class="lb i18n" data-en="Game rounds" data-th="รอบเล่นเกม">Game rounds</span></div>
+          <div class="phase-btn" style="cursor:default;"><span class="ic">💬</span><span class="lb i18n" data-en="Debriefing" data-th="สรุปบทเรียน">Debriefing</span></div>
+        </div>
+        <p style="margin-top:14px" class="i18n" data-en="Briefing → characterise the session (date, location, number of participants). Game rounds → collect verbal, non-verbal and indicator data. Debriefing → occasional use of collected data to enrich discussion, while data collection continues." data-th="ช่วงชี้แจง → อธิบายลักษณะของเซสชัน (วันที่ สถานที่ จำนวนผู้เข้าร่วม) ช่วงรอบเล่นเกม → เก็บข้อมูลคำพูด อวัจนภาษา และตัวชี้วัด ช่วงสรุปบทเรียน → นำข้อมูลที่เก็บมาใช้เสริมการอภิปรายเป็นครั้งคราว พร้อมทั้งยังคงเก็บข้อมูลต่อไป">Briefing → characterise the session (date, location, number of participants). Game rounds → collect verbal, non-verbal and indicator data. Debriefing → occasional use of collected data to enrich discussion, while data collection continues.</p>
+      </section>
+
+      <!-- ===== HOW TO BUILD THE PROTOCOL ===== -->
+      <section class="block" id="how-to-build">
+        <span class="kicker" style="background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);">p.21</span>
+        <h2 class="i18n" data-en="How to build the observation protocol?" data-th="วิธีสร้างโพรโทคอลการสังเกตการณ์">How to build the observation protocol?</h2>
+        <p class="i18n" data-en="We suggest a five-step observation protocol. The more it is thought about upstream, the greater the capacity to anticipate observations — but always remain open to surprises, i.e. unanticipated gaming effects or situations." data-th="เราขอเสนอโพรโทคอลการสังเกตการณ์ 5 ขั้นตอน ยิ่งวางแผนล่วงหน้าไว้มากเท่าไหร่ ก็ยิ่งคาดการณ์สิ่งที่ต้องสังเกตได้ดีขึ้นเท่านั้น แต่ก็ต้องเปิดใจรับสิ่งที่ไม่คาดคิดเสมอ เช่น ผลของเกมหรือสถานการณ์ที่ไม่ได้คาดการณ์ไว้">We suggest a five-step observation protocol. The more it is thought about upstream, the greater the capacity to anticipate observations — but always remain open to surprises, i.e. unanticipated gaming effects or situations.</p>
+        <div class="steps-rail">
+          <a href="#step1" class="step-pill s1">1 · <span class="i18n" data-en="Objectives" data-th="วัตถุประสงค์">Objectives</span></a>
+          <a href="#step2" class="step-pill s2">2 · <span class="i18n" data-en="Elements" data-th="สิ่งที่ต้องสังเกต">Elements</span></a>
+          <a href="#step3" class="step-pill s3">3 · <span class="i18n" data-en="Tools" data-th="เครื่องมือ">Tools</span></a>
+          <a href="#step4" class="step-pill s4">4 · <span class="i18n" data-en="Collect" data-th="เก็บข้อมูล">Collect</span></a>
+          <a href="#step5" class="step-pill s5">5 · <span class="i18n" data-en="Mobilise" data-th="นำไปใช้">Mobilise</span></a>
+        </div>
+      </section>
+
+      <!-- STEP 1 -->
+      <section class="block" id="step1">
+        <div class="step-block s1">
+          <div class="step-num i18n" data-en="Step 1 of 5" data-th="ขั้นตอนที่ 1 จาก 5">Step 1 of 5</div>
+          <h3 class="i18n" data-en="Specify the objective(s) of the game session" data-th="ระบุวัตถุประสงค์ของเซสชันเกม">Specify the objective(s) of the game session</h3>
+          <p class="i18n" data-en="Each game session may have its own objective — the first session may aim to test/improve the game, later sessions to encourage learning. Below are six distinct, non-exhaustive, non-exclusive objectives." data-th="แต่ละเซสชันอาจมีวัตถุประสงค์ของตัวเอง — เซสชันแรกอาจมุ่งทดสอบ/ปรับปรุงเกม ส่วนเซสชันถัดไปอาจมุ่งส่งเสริมการเรียนรู้ ด้านล่างนี้คือวัตถุประสงค์ 6 ข้อ ซึ่งไม่ครอบคลุมทั้งหมดและไม่แยกขาดจากกัน">Each game session may have its own objective — the first session may aim to test/improve the game, later sessions to encourage learning. Below are six distinct, non-exhaustive, non-exclusive objectives.</p>
+        </div>
+        <div class="obj-grid" id="objGrid"><!-- filled by JS from OBJECTIVES --></div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="block" id="step2">
+        <div class="step-block s2">
+          <div class="step-num i18n" data-en="Step 2 of 5 — Interactive" data-th="ขั้นตอนที่ 2 จาก 5 — โต้ตอบได้">Step 2 of 5 — Interactive</div>
+          <h3 class="i18n" data-en="Identify the elements to be observed" data-th="ระบุสิ่งที่ต้องสังเกต">Identify the elements to be observed</h3>
+          <p class="i18n" data-en="Elements to observe are classified as non-verbal, verbal, and indicators. Pick the objective(s) of your session below to filter the relevant elements and see which tool to use for each." data-th="สิ่งที่ต้องสังเกตแบ่งเป็นอวัจนภาษา คำพูด และตัวชี้วัด เลือกวัตถุประสงค์ของเซสชันของคุณด้านล่างเพื่อกรองเฉพาะสิ่งที่เกี่ยวข้อง พร้อมดูว่าควรใช้เครื่องมือใดสำหรับแต่ละรายการ">Elements to observe are classified as non-verbal, verbal, and indicators. Pick the objective(s) of your session below to filter the relevant elements and see which tool to use for each.</p>
+        </div>
+
+        <div class="badge-legend">
+          <span><span class="badge obs">OBS</span> <span class="i18n" data-en="Game session observation sheet (App. 3)" data-th="แบบบันทึกสังเกตการณ์เซสชันเกม (ภาคผนวก 3)">Game session observation sheet (App. 3)</span></span>
+          <span><span class="badge act">ACT</span> <span class="i18n" data-en="Player action tracking sheet (App. 4)" data-th="แบบติดตามการกระทำของผู้เล่น (ภาคผนวก 4)">Player action tracking sheet (App. 4)</span></span>
+          <span><span class="badge ind">IND</span> <span class="i18n" data-en="Indicator tracking sheet (App. 5)" data-th="แบบติดตามตัวชี้วัด (ภาคผนวก 5)">Indicator tracking sheet (App. 5)</span></span>
+          <span><span class="badge pos">POS</span> <span class="i18n" data-en="Group-dynamics position sheet (App. 6)" data-th="แบบติดตามบทบาทในพลวัตกลุ่ม (ภาคผนวก 6)">Group-dynamics position sheet (App. 6)</span></span>
+        </div>
+
+        <div class="selector-panel">
+          <div class="selector-hint i18n" data-en="🎯 Select one or more objectives for your session:" data-th="🎯 เลือกวัตถุประสงค์ของเซสชันของคุณได้มากกว่า 1 ข้อ:">🎯 Select one or more objectives for your session:</div>
+          <div class="chip-row" id="objChips"><!-- filled by JS --></div>
+          <div id="objTables"><!-- filled by JS --></div>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="block" id="step3">
+        <div class="step-block s3">
+          <div class="step-num i18n" data-en="Step 3 of 5" data-th="ขั้นตอนที่ 3 จาก 5">Step 3 of 5</div>
+          <h3 class="i18n" data-en="Create the observation tools" data-th="สร้างเครื่องมือสังเกตการณ์">Create the observation tools</h3>
+          <p class="i18n" data-en="The items to observe can be recorded using different tools depending on the phase of the session." data-th="สิ่งที่ต้องสังเกตสามารถบันทึกได้ด้วยเครื่องมือต่างกันไปตามช่วงของเซสชัน">The items to observe can be recorded using different tools depending on the phase of the session.</p>
+        </div>
+        <table class="tool-table">
+          <thead><tr>
+            <th class="i18n" data-en="Phase" data-th="ช่วง">Phase</th>
+            <th class="i18n" data-en="Observation tool" data-th="เครื่องมือสังเกตการณ์">Observation tool</th>
+            <th class="i18n" data-en="Appendix" data-th="ภาคผนวก">Appendix</th>
+          </tr></thead>
+          <tbody id="toolTableBody"><!-- filled by JS --></tbody>
+        </table>
+        <div class="callout">
+          <div class="callout-title i18n" data-en="Whatever your objective(s)…" data-th="ไม่ว่าวัตถุประสงค์จะเป็นอะไร…">Whatever your objective(s)…</div>
+          <p style="margin:0" class="i18n" data-en="Always complete the Game session description sheet (App. 1) and Attendance list (App. 2). The other tools depend on your objectives. As experience grows, you'll gain more freedom to design your own tools." data-th="ควรกรอกแบบบรรยายเซสชันเกม (ภาคผนวก 1) และรายชื่อผู้เข้าร่วม (ภาคผนวก 2) เสมอ ส่วนเครื่องมืออื่น ๆ ขึ้นอยู่กับวัตถุประสงค์ของคุณ เมื่อมีประสบการณ์มากขึ้น คุณจะมีอิสระในการออกแบบเครื่องมือของตัวเองมากขึ้น">Always complete the Game session description sheet (App. 1) and Attendance list (App. 2). The other tools depend on your objectives. As experience grows, you'll gain more freedom to design your own tools.</p>
+        </div>
+        <h4 class="i18n" data-en="Note-taking styles for the observation sheet" data-th="รูปแบบการจดบันทึกในแบบสังเกตการณ์" style="font-family:var(--font-display);font-size:16px;">Note-taking styles for the observation sheet</h4>
+        <div class="tool-cards">
+          <div class="tool-card"><h4 class="i18n" data-en="Option 1 — By objective" data-th="ตัวเลือก 1 — แยกตามวัตถุประสงค์">Option 1 — By objective</h4><p style="margin:0" class="i18n" data-en="One box per objective. ✓ Easier for hot debriefing. ✗ Hard to keep all objectives in mind while observing." data-th="แบ่งช่องบันทึกตามแต่ละวัตถุประสงค์ ✓ ง่ายต่อการสรุปบทเรียนทันที (hot debriefing) ✗ ยากที่จะจำวัตถุประสงค์ทุกข้อขณะสังเกตการณ์">One box per objective. ✓ Easier for hot debriefing. ✗ Hard to keep all objectives in mind while observing.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="Option 2 — By data type" data-th="ตัวเลือก 2 — แยกตามประเภทข้อมูล">Option 2 — By data type</h4><p style="margin:0" class="i18n" data-en="Three boxes: non-verbal / verbal / indicators. Same trade-offs as Option 1." data-th="แบ่งเป็น 3 ช่อง: อวัจนภาษา / คำพูด / ตัวชี้วัด ข้อดีข้อเสียคล้ายตัวเลือกที่ 1">Three boxes: non-verbal / verbal / indicators. Same trade-offs as Option 1.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="Option 3 — Free note-taking" data-th="ตัวเลือก 3 — จดแบบอิสระ">Option 3 — Free note-taking</h4><p style="margin:0" class="i18n" data-en="Notes 'on the fly' on blank paper. ✓ Easiest during the session. ✗ Needs reorganising time before debriefing." data-th="จดบันทึกแบบสด ๆ บนกระดาษเปล่า ✓ ทำได้ง่ายที่สุดระหว่างเซสชัน ✗ ต้องใช้เวลาจัดระเบียบก่อนสรุปบทเรียน">Notes 'on the fly' on blank paper. ✓ Easiest during the session. ✗ Needs reorganising time before debriefing.</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="block" id="step4">
+        <div class="step-block s4">
+          <div class="step-num i18n" data-en="Step 4 of 5" data-th="ขั้นตอนที่ 4 จาก 5">Step 4 of 5</div>
+          <h3 class="i18n" data-en="Collect data using the observation tools" data-th="เก็บข้อมูลด้วยเครื่องมือสังเกตการณ์">Collect data using the observation tools</h3>
+          <p class="i18n" data-en="Now put the tools to work. Divide tasks and tools among observers and facilitators, and adapt the protocol to your real constraints." data-th="ถึงเวลานำเครื่องมือไปใช้จริง แบ่งงานและเครื่องมือระหว่างผู้สังเกตการณ์และผู้อำนวยความสะดวก และปรับโพรโทคอลให้เข้ากับข้อจำกัดจริงของคุณ">Now put the tools to work. Divide tasks and tools among observers and facilitators, and adapt the protocol to your real constraints.</p>
+        </div>
+        <div class="tool-cards">
+          <div class="tool-card"><h4 class="i18n" data-en="🧑‍🤝‍🧑 Few observers vs. many players" data-th="🧑‍🤝‍🧑 ผู้สังเกตการณ์น้อยแต่ผู้เล่นเยอะ">🧑‍🤝‍🧑 Few observers vs. many players</h4><p style="margin:0" class="i18n" data-en="Delegate observation to players (add more items to the player action tracking sheet), or focus on specific participant categories, roles, or moments." data-th="มอบหมายให้ผู้เล่นช่วยสังเกตการณ์เอง (เพิ่มรายการในแบบติดตามการกระทำของผู้เล่น) หรือเลือกโฟกัสเฉพาะกลุ่มผู้เข้าร่วม บทบาท หรือช่วงเวลาที่สำคัญ">Delegate observation to players (add more items to the player action tracking sheet), or focus on specific participant categories, roles, or moments.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🗺️ Several sub-areas, limited observers" data-th="🗺️ มีหลายพื้นที่ย่อยแต่ผู้สังเกตการณ์มีจำกัด">🗺️ Several sub-areas, limited observers</h4><p style="margin:0" class="i18n" data-en="Choose one sub-space to focus your writing on; film/photograph/record the others for later cold analysis." data-th="เลือกพื้นที่ย่อยหนึ่งจุดเพื่อโฟกัสการจดบันทึก ส่วนพื้นที่อื่นให้ถ่ายวิดีโอ/ภาพ/บันทึกเสียงไว้วิเคราะห์ภายหลัง (cold analysis)">Choose one sub-space to focus your writing on; film/photograph/record the others for later cold analysis.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🎥 Using recording equipment" data-th="🎥 การใช้อุปกรณ์บันทึก">🎥 Using recording equipment</h4><p style="margin:0" class="i18n" data-en="Make sure devices are charged and have enough storage space." data-th="ตรวจสอบให้แน่ใจว่าอุปกรณ์ชาร์จเต็มและมีพื้นที่จัดเก็บเพียงพอ">Make sure devices are charged and have enough storage space.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="✍️ Verbatim vs. synthetic notes" data-th="✍️ บันทึกคำต่อคำ vs. บันทึกสรุป">✍️ Verbatim vs. synthetic notes</h4><p style="margin:0" class="i18n" data-en="Alternate between the two according to your objective. E.g. for organisation-emergence, take verbatim as soon as players discuss creating a collective; synthesise the rest." data-th="สลับใช้ทั้งสองแบบตามวัตถุประสงค์ เช่น หากสนใจการเกิดขึ้นขององค์กรใหม่ ให้จดคำต่อคำทันทีที่ผู้เล่นพูดถึงการตั้งกลุ่ม ส่วนที่เหลือใช้บันทึกสรุปแทน">Alternate between the two according to your objective. E.g. for organisation-emergence, take verbatim as soon as players discuss creating a collective; synthesise the rest.</p></div>
+        </div>
+      </section>
+
+      <!-- STEP 5 -->
+      <section class="block" id="step5">
+        <div class="step-block s5">
+          <div class="step-num i18n" data-en="Step 5 of 5" data-th="ขั้นตอนที่ 5 จาก 5">Step 5 of 5</div>
+          <h3 class="i18n" data-en="Mobilise the observed data" data-th="นำข้อมูลที่สังเกตได้ไปใช้">Mobilise the observed data</h3>
+          <p class="i18n" data-en="Observed data can be mobilised at two moments: during the game, and during debriefing." data-th="ข้อมูลที่สังเกตได้สามารถนำไปใช้ได้ใน 2 ช่วง: ระหว่างเล่นเกม และระหว่างสรุปบทเรียน">Observed data can be mobilised at two moments: during the game, and during debriefing.</p>
+        </div>
+        <h4 style="font-family:var(--font-display);font-size:17px;" class="i18n" data-en="In the course of the game" data-th="ระหว่างการเล่นเกม">In the course of the game</h4>
+        <ul class="plain">
+          <li class="i18n" data-en="Indicators can be mobilised during game rounds to make players react to a given situation — facilitate the production of synthetic graphs and make results visible to players." data-th="สามารถนำตัวชี้วัดมาใช้ระหว่างรอบเล่นเกมเพื่อกระตุ้นให้ผู้เล่นตอบสนองต่อสถานการณ์ที่เกิดขึ้น — ควรช่วยจัดทำกราฟสรุปและแสดงผลให้ผู้เล่นเห็น">Indicators can be mobilised during game rounds to make players react to a given situation — facilitate the production of synthetic graphs and make results visible to players.</li>
+          <li class="i18n" data-en="The observer can alert the facilitator to certain behaviours (cheating, corruption, self-help) or topics discussed in small groups." data-th="ผู้สังเกตการณ์สามารถแจ้งเตือนผู้อำนวยความสะดวกเกี่ยวกับพฤติกรรมบางอย่าง (การโกง การทุจริต การช่วยเหลือกัน) หรือหัวข้อที่คุยกันในกลุ่มย่อย">The observer can alert the facilitator to certain behaviours (cheating, corruption, self-help) or topics discussed in small groups.</li>
+          <li class="i18n" data-en="The observer can also flag boredom, exclusion, or other imbalances in the evolution of the game." data-th="ผู้สังเกตการณ์ยังสามารถแจ้งเตือนหากพบว่าผู้เล่นเบื่อ ถูกกีดกัน หรือมีความไม่สมดุลอื่น ๆ เกิดขึ้นระหว่างเกม">The observer can also flag boredom, exclusion, or other imbalances in the evolution of the game.</li>
+        </ul>
+        <p class="i18n" data-en="See the interactive Debriefing section below for the five phases of debriefing and how the observer contributes to each." data-th="ดูรายละเอียดในส่วนการสรุปบทเรียนแบบโต้ตอบด้านล่าง สำหรับ 5 ระยะของการสรุปบทเรียนและบทบาทของผู้สังเกตการณ์ในแต่ละระยะ">See the interactive Debriefing section below for the five phases of debriefing and how the observer contributes to each.</p>
+      </section>
+
+      <!-- ===== DEBRIEFING ===== -->
+      <section class="block" id="debrief">
+        <span class="kicker" style="background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);">p.41–47</span>
+        <h2 class="i18n" data-en="During the debriefing — 5 phases" data-th="ระหว่างการสรุปบทเรียน — 5 ระยะ">During the debriefing — 5 phases</h2>
+        <p class="i18n" data-en="Debriefing is based on the idea that group dynamics alternate between phases where emotions dominate and phases focused on the group's tasks. People outside the group (facilitator, observer) help the group understand why and how results were achieved. Click each phase below." data-th="การสรุปบทเรียนตั้งอยู่บนแนวคิดที่ว่าพลวัตของกลุ่มจะสลับไปมาระหว่างช่วงที่อารมณ์เป็นตัวนำ กับช่วงที่มุ่งเน้นภารกิจของกลุ่ม บุคคลภายนอกกลุ่ม (ผู้อำนวยความสะดวก ผู้สังเกตการณ์) จะช่วยให้กลุ่มเข้าใจว่าทำไมและอย่างไรผลลัพธ์จึงเกิดขึ้น คลิกแต่ละระยะด้านล่างเพื่อดูรายละเอียด">Debriefing is based on the idea that group dynamics alternate between phases where emotions dominate and phases focused on the group's tasks. People outside the group (facilitator, observer) help the group understand why and how results were achieved. Click each phase below.</p>
+
+        <div class="phase-rail" id="phaseRail"><!-- filled by JS --></div>
+        <div class="phase-detail" id="phaseDetail"><!-- filled by JS --></div>
+      </section>
+
+      <!-- ===== TO GO FURTHER ===== -->
+      <section class="block" id="further">
+        <h2 class="i18n" data-en="To go further" data-th="ศึกษาเพิ่มเติม">To go further</h2>
+        <div class="tool-cards">
+          <div class="tool-card"><h4 class="i18n" data-en="🧊 Cold / a posteriori analysis" data-th="🧊 การวิเคราะห์แบบเย็น (cold analysis)">🧊 Cold / a posteriori analysis</h4><p style="margin:0" class="i18n" data-en="All collected data can be analysed in depth for research or effect-reporting: viewing videos for non-verbal analysis, verbatim transcription for speech analysis, statistical processing of action sheets, and analysis of ex-ante/ex-post questionnaires. Be careful not to drown yourself in recordings — define beforehand how you'll use them." data-th="ข้อมูลทั้งหมดที่เก็บมาสามารถนำไปวิเคราะห์เชิงลึกเพื่อการวิจัยหรือรายงานผลได้ เช่น ดูวิดีโอเพื่อวิเคราะห์อวัจนภาษา ถอดคำต่อคำเพื่อวิเคราะห์คำพูด ประมวลผลทางสถิติจากแบบติดตามการกระทำ และวิเคราะห์แบบสอบถามก่อน-หลัง ควรระวังอย่าให้จมอยู่กับการบันทึกจนล้นมือ — กำหนดไว้ล่วงหน้าว่าจะใช้ข้อมูลเหล่านั้นอย่างไร">All collected data can be analysed in depth for research or effect-reporting: viewing videos for non-verbal analysis, verbatim transcription for speech analysis, statistical processing of action sheets, and analysis of ex-ante/ex-post questionnaires. Be careful not to drown yourself in recordings — define beforehand how you'll use them.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🔁 Observing more than one session" data-th="🔁 การสังเกตการณ์หลายเซสชัน">🔁 Observing more than one session</h4><p style="margin:0" class="i18n" data-en="Simply repeat this protocol for each session, then aggregate data, compare groups, and report on changes over time." data-th="ทำซ้ำโพรโทคอลนี้กับแต่ละเซสชัน จากนั้นรวบรวมข้อมูล เปรียบเทียบระหว่างกลุ่ม และรายงานความเปลี่ยนแปลงที่เกิดขึ้นตามเวลา">Simply repeat this protocol for each session, then aggregate data, compare groups, and report on changes over time.</p></div>
+          <div class="tool-card"><h4 class="i18n" data-en="🗣️ Observing a participatory workshop (without games)" data-th="🗣️ การสังเกตการณ์เวิร์กช็อปแบบมีส่วนร่วม (ไม่มีเกม)">🗣️ Observing a participatory workshop (without games)</h4><p style="margin:0" class="i18n" data-en="This manual can still guide you — many non-verbal elements are similar — though some elements may not be relevant." data-th="คู่มือนี้ยังสามารถใช้เป็นแนวทางได้ เนื่องจากองค์ประกอบด้านอวัจนภาษาหลายอย่างมีความคล้ายคลึงกัน แม้ว่าบางองค์ประกอบอาจไม่เกี่ยวข้องโดยตรง">This manual can still guide you — many non-verbal elements are similar — though some elements may not be relevant.</p></div>
+        </div>
+      </section>
+
+      <!-- ===== APPENDICES ===== -->
+      <section class="block" id="appendices">
+        <span class="kicker" style="background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);">p.57–68</span>
+        <h2 class="i18n" data-en="Appendices — fillable field forms" data-th="ภาคผนวก — แบบฟอร์มภาคสนามที่กรอกได้">Appendices — fillable field forms</h2>
+        <p class="i18n" data-en="Fill these in directly on screen, then use Print (top bar) to get a paper copy for the field." data-th="กรอกแบบฟอร์มเหล่านี้ได้โดยตรงบนหน้าจอ จากนั้นใช้ปุ่มพิมพ์ (แถบด้านบน) เพื่อพิมพ์ไปใช้ภาคสนาม">Fill these in directly on screen, then use Print (top bar) to get a paper copy for the field.</p>
+        <div class="appendix-nav" id="appendixNav">
+          <button class="app-tab active" data-appendix="1">1 · <span class="i18n" data-en="Session description" data-th="บรรยายเซสชัน">Session description</span></button>
+          <button class="app-tab" data-appendix="2">2 · <span class="i18n" data-en="Attendance" data-th="รายชื่อผู้เข้าร่วม">Attendance</span></button>
+          <button class="app-tab" data-appendix="3">3 · <span class="i18n" data-en="Observation sheet" data-th="แบบสังเกตการณ์">Observation sheet</span></button>
+          <button class="app-tab" data-appendix="4">4 · <span class="i18n" data-en="Player actions" data-th="การกระทำผู้เล่น">Player actions</span></button>
+          <button class="app-tab" data-appendix="5">5 · <span class="i18n" data-en="Indicators" data-th="ตัวชี้วัด">Indicators</span></button>
+          <button class="app-tab" data-appendix="6">6 · <span class="i18n" data-en="Group positions" data-th="บทบาทในกลุ่ม">Group positions</span></button>
+          <button class="app-tab" data-appendix="7">7 · <span class="i18n" data-en="Ex-ante/post survey" data-th="แบบสอบถามก่อน-หลัง">Ex-ante/post survey</span></button>
+        </div>
+
+        <div id="appendixPanels">
+          <!-- APPENDIX 1 -->
+          <div class="app-panel active" data-appendix="1">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 1 — Game session description sheet" data-th="ภาคผนวก 1 — แบบบรรยายเซสชันเกม">Appendix 1 — Game session description sheet</div>
+              <div class="form-sub i18n" data-en="To be completed by the facilitator, before the game session" data-th="กรอกโดยผู้อำนวยความสะดวก ก่อนเริ่มเซสชัน">To be completed by the facilitator, before the game session</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location" data-th="สถานที่">Location</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Date" data-th="วันที่">Date</label><input type="date"></div>
+              </div>
+              <div class="field"><label class="i18n" data-en="Name of the game / version" data-th="ชื่อเกม / เวอร์ชัน">Name of the game / version</label><input type="text"></div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Total participants — women / men / children" data-th="ผู้เข้าร่วมทั้งหมด — หญิง / ชาย / เด็ก">Total participants — women / men / children</label>
+                  <div style="display:flex;gap:8px;"><input type="number" min="0" style="width:33%"><input type="number" min="0" style="width:33%"><input type="number" min="0" style="width:33%"></div>
+                </div>
+                <div class="field"><label class="i18n" data-en="Are participants paid?" data-th="ผู้เข้าร่วมได้รับค่าตอบแทนหรือไม่?">Are participants paid?</label>
+                  <select><option class="i18n" data-en="No" data-th="ไม่">No</option><option class="i18n" data-en="Yes, how much?" data-th="ใช่ เท่าไหร่?">Yes, how much?</option></select>
+                </div>
+              </div>
+              <div class="field"><label class="i18n" data-en="Objective(s) of the session (tick all that apply)" data-th="วัตถุประสงค์ของเซสชัน (เลือกได้หลายข้อ)">Objective(s) of the session (tick all that apply)</label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;">
+                  <label style="font-size:13.5px;font-family:var(--font-body);"><input type="checkbox"> <span class="i18n" data-en="1. Enhancing knowledge transfer &amp; learning" data-th="1. ส่งเสริมการถ่ายทอดความรู้และการเรียนรู้">1. Enhancing knowledge transfer &amp; learning</span></label>
+                  <label style="font-size:13.5px;"><input type="checkbox"> <span class="i18n" data-en="2. Getting values expressed" data-th="2. กระตุ้นให้แสดงค่านิยม">2. Getting values expressed</span></label>
+                  <label style="font-size:13.5px;"><input type="checkbox"> <span class="i18n" data-en="3. Exploring new individual strategies" data-th="3. สำรวจกลยุทธ์ใหม่ของแต่ละคน">3. Exploring new individual strategies</span></label>
+                  <label style="font-size:13.5px;"><input type="checkbox"> <span class="i18n" data-en="4. New organisations &amp; institutions" data-th="4. องค์กรและสถาบันใหม่">4. New organisations &amp; institutions</span></label>
+                  <label style="font-size:13.5px;"><input type="checkbox"> <span class="i18n" data-en="5. Promoting relationships between players" data-th="5. ส่งเสริมความสัมพันธ์ระหว่างผู้เล่น">5. Promoting relationships between players</span></label>
+                  <label style="font-size:13.5px;"><input type="checkbox"> <span class="i18n" data-en="6. Testing, validating or improving a game" data-th="6. ทดสอบ ตรวจสอบ หรือปรับปรุงเกม">6. Testing, validating or improving a game</span></label>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Session location: inside / outside" data-th="สถานที่จัดเซสชัน: ในร่ม / กลางแจ้ง">Session location: inside / outside</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="With one group only / several groups in parallel" data-th="กลุ่มเดียว / หลายกลุ่มพร้อมกัน">With one group only / several groups in parallel</label><input type="text"></div>
+              </div>
+              <div class="field"><label class="i18n" data-en="How were participants invited?" data-th="เชิญผู้เข้าร่วมอย่างไร?">How were participants invited?</label><input type="text"></div>
+              <div class="field"><label class="i18n" data-en="Does the observer speak the language spoken by participants?" data-th="ผู้สังเกตการณ์พูดภาษาเดียวกับผู้เข้าร่วมหรือไม่?">Does the observer speak the language spoken by participants?</label><input type="text"></div>
+              <table class="mini-table">
+                <thead><tr><th class="i18n" data-en="Role" data-th="บทบาท">Role</th><th class="i18n" data-en="First &amp; last name" data-th="ชื่อ-นามสกุล">First &amp; last name</th></tr></thead>
+                <tbody>
+                  <tr><td class="i18n" data-en="Facilitator(s)" data-th="ผู้อำนวยความสะดวก">Facilitator(s)</td><td><input type="text"></td></tr>
+                  <tr><td class="i18n" data-en="Observer(s)" data-th="ผู้สังเกตการณ์">Observer(s)</td><td><input type="text"></td></tr>
+                  <tr><td class="i18n" data-en="Translator(s)" data-th="ล่าม">Translator(s)</td><td><input type="text"></td></tr>
+                  <tr><td class="i18n" data-en="Media (photographer, cameraman...)" data-th="สื่อ (ช่างภาพ ตากล้อง ฯลฯ)">Media (photographer, cameraman...)</td><td><input type="text"></td></tr>
+                </tbody>
+              </table>
+              <div class="field" style="margin-top:14px;"><label class="i18n" data-en="Additional comments" data-th="หมายเหตุเพิ่มเติม">Additional comments</label><textarea></textarea></div>
+            </div>
+          </div>
+
+          <!-- APPENDIX 2 -->
+          <div class="app-panel" data-appendix="2">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 2 — Attendance list" data-th="ภาคผนวก 2 — รายชื่อผู้เข้าร่วม">Appendix 2 — Attendance list</div>
+              <div class="form-sub i18n" data-en="To be completed by the players before the briefing" data-th="กรอกโดยผู้เล่นก่อนการชี้แจง">To be completed by the players before the briefing</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location" data-th="สถานที่">Location</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Date" data-th="วันที่">Date</label><input type="date"></div>
+              </div>
+              <table class="mini-table" id="app2table">
+                <thead><tr>
+                  <th class="i18n" data-en="First name" data-th="ชื่อ">First name</th>
+                  <th class="i18n" data-en="Last name" data-th="นามสกุล">Last name</th>
+                  <th>M/F</th>
+                  <th class="i18n" data-en="Child/Adult" data-th="เด็ก/ผู้ใหญ่">Child/Adult</th>
+                  <th class="i18n" data-en="Organisation" data-th="สังกัด">Organisation</th>
+                  <th class="i18n" data-en="Occupation" data-th="อาชีพ">Occupation</th>
+                  <th class="i18n" data-en="Residence" data-th="ที่อยู่">Residence</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td><input></td><td><input></td><td><input style="width:40px"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input style="width:40px"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input style="width:40px"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input style="width:40px"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input style="width:40px"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                </tbody>
+              </table>
+              <button class="btn no-print" style="margin-top:10px;" onclick="addRow('app2table',7)">+ <span class="i18n" data-en="Add row" data-th="เพิ่มแถว">Add row</span></button>
+            </div>
+          </div>
+
+          <!-- APPENDIX 3 -->
+          <div class="app-panel" data-appendix="3">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 3 — Game session observation sheet" data-th="ภาคผนวก 3 — แบบสังเกตการณ์เซสชันเกม">Appendix 3 — Game session observation sheet</div>
+              <div class="form-sub i18n" data-en="To be completed by the observer during the game session" data-th="กรอกโดยผู้สังเกตการณ์ระหว่างเซสชัน">To be completed by the observer during the game session</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location / Date / Game" data-th="สถานที่ / วันที่ / เกม">Location / Date / Game</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Total participants (w/m/children)" data-th="ผู้เข้าร่วมทั้งหมด (หญิง/ชาย/เด็ก)">Total participants (w/m/children)</label><input type="text"></div>
+              </div>
+              <h3 style="margin-top:6px;font-size:16px;" class="i18n" data-en="🅰 Briefing" data-th="🅰 ช่วงชี้แจง">🅰 Briefing</h3>
+              <div class="field-row"><div class="field"><label class="i18n" data-en="Start time" data-th="เวลาเริ่ม">Start time</label><input type="time"></div><div class="field"><label class="i18n" data-en="End time" data-th="เวลาสิ้นสุด">End time</label><input type="time"></div></div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Non-verbal attitudes &amp; behaviours" data-th="ท่าทีและพฤติกรรมที่ไม่ใช่คำพูด">Non-verbal attitudes &amp; behaviours</label><textarea></textarea></div>
+                <div class="field"><label class="i18n" data-en="Verbatim" data-th="คำพูดต้นฉบับ">Verbatim</label><textarea></textarea></div>
+              </div>
+              <div class="field"><label class="i18n" data-en="Indicators" data-th="ตัวชี้วัด">Indicators</label><textarea></textarea></div>
+
+              <h3 style="font-size:16px;" class="i18n" data-en="🅱 Game time" data-th="🅱 ช่วงเล่นเกม">🅱 Game time</h3>
+              <div class="field-row"><div class="field"><label class="i18n" data-en="Start time" data-th="เวลาเริ่ม">Start time</label><input type="time"></div><div class="field"><label class="i18n" data-en="End time / number of rounds" data-th="เวลาสิ้นสุด / จำนวนรอบ">End time / number of rounds</label><input type="text"></div></div>
+              <table class="mini-table"><thead><tr><th class="i18n" data-en="Role" data-th="บทบาท">Role</th><th class="i18n" data-en="Name(s) of player(s)" data-th="ชื่อผู้เล่น">Name(s) of player(s)</th></tr></thead>
+              <tbody><tr><td><input></td><td><input></td></tr><tr><td><input></td><td><input></td></tr><tr><td><input></td><td><input></td></tr></tbody></table>
+              <div class="field" style="margin-top:10px;"><label class="i18n" data-en="Notes (non-verbal / verbatim / indicators, per round)" data-th="บันทึก (อวัจนภาษา / คำพูด / ตัวชี้วัด ต่อรอบ)">Notes (non-verbal / verbatim / indicators, per round)</label><textarea style="min-height:110px;"></textarea></div>
+
+              <h3 style="font-size:16px;" class="i18n" data-en="🅲 Debriefing" data-th="🅲 ช่วงสรุปบทเรียน">🅲 Debriefing</h3>
+              <div class="field-row"><div class="field"><label class="i18n" data-en="Start time" data-th="เวลาเริ่ม">Start time</label><input type="time"></div><div class="field"><label class="i18n" data-en="End time" data-th="เวลาสิ้นสุด">End time</label><input type="time"></div></div>
+              <div class="field-row">
+                <label style="font-size:13.5px;display:flex;gap:6px;align-items:center;"><input type="checkbox"><span class="i18n" data-en="Session lasted longer than expected" data-th="เซสชันใช้เวลานานกว่าที่คาดไว้">Session lasted longer than expected</span></label>
+                <label style="font-size:13.5px;display:flex;gap:6px;align-items:center;"><input type="checkbox"><span class="i18n" data-en="Session started late" data-th="เซสชันเริ่มช้า">Session started late</span></label>
+              </div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="People who arrived/left during session" data-th="จำนวนผู้ที่มาสายหรือออกก่อน">People who arrived/left during session</label><input type="number" min="0"></div>
+                <div class="field"><label class="i18n" data-en="People who stayed in the background — how many?" data-th="ผู้ที่อยู่นิ่งเฉย ไม่มีส่วนร่วม — กี่คน?">People who stayed in the background — how many?</label><input type="number" min="0"></div>
+              </div>
+              <div class="field"><label class="i18n" data-en="Notes" data-th="บันทึก">Notes</label><textarea></textarea></div>
+              <div class="field"><label class="i18n" data-en="Additional comments" data-th="หมายเหตุเพิ่มเติม">Additional comments</label><textarea></textarea></div>
+            </div>
+          </div>
+
+          <!-- APPENDIX 4 -->
+          <div class="app-panel" data-appendix="4">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 4 — Player action tracking sheet" data-th="ภาคผนวก 4 — แบบติดตามการกระทำของผู้เล่น">Appendix 4 — Player action tracking sheet</div>
+              <div class="form-sub i18n" data-en="To be completed by each player during the game session" data-th="กรอกโดยผู้เล่นแต่ละคนระหว่างเซสชัน">To be completed by each player during the game session</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location / Date / Game" data-th="สถานที่ / วันที่ / เกม">Location / Date / Game</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Name &amp; role of the player" data-th="ชื่อและบทบาทของผู้เล่น">Name &amp; role of the player</label><input type="text"></div>
+              </div>
+              <table class="mini-table" id="app4table">
+                <thead><tr><th style="width:70px" class="i18n" data-en="Round" data-th="รอบ">Round</th><th class="i18n" data-en="Actions played &amp; location of each action" data-th="การกระทำและตำแหน่งของแต่ละการกระทำ">Actions played &amp; location of each action</th><th class="i18n" data-en="Comments (innovative actions, changes...)" data-th="หมายเหตุ (การกระทำใหม่ การเปลี่ยนแปลง ฯลฯ)">Comments (innovative actions, changes...)</th></tr></thead>
+                <tbody>
+                  <tr><td><input value="1"></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+                  <tr><td><input value="2"></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+                  <tr><td><input value="3"></td><td><textarea></textarea></td><td><textarea></textarea></td></tr>
+                </tbody>
+              </table>
+              <button class="btn no-print" style="margin-top:10px;" onclick="addRow('app4table',3)">+ <span class="i18n" data-en="Add round" data-th="เพิ่มรอบ">Add round</span></button>
+            </div>
+          </div>
+
+          <!-- APPENDIX 5 -->
+          <div class="app-panel" data-appendix="5">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 5 — Indicator tracking sheet" data-th="ภาคผนวก 5 — แบบติดตามตัวชี้วัด">Appendix 5 — Indicator tracking sheet</div>
+              <div class="form-sub i18n" data-en="To be completed by the observer, facilitator, or players during the session" data-th="กรอกโดยผู้สังเกตการณ์ ผู้อำนวยความสะดวก หรือผู้เล่นระหว่างเซสชัน">To be completed by the observer, facilitator, or players during the session</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location / Date / Game" data-th="สถานที่ / วันที่ / เกม">Location / Date / Game</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Name &amp; role of the recorder" data-th="ชื่อและบทบาทผู้บันทึก">Name &amp; role of the recorder</label><input type="text"></div>
+              </div>
+              <table class="mini-table" id="app5table">
+                <thead><tr><th style="width:70px" class="i18n" data-en="Round" data-th="รอบ">Round</th><th class="i18n" data-en="Indicator 1" data-th="ตัวชี้วัดที่ 1">Indicator 1</th><th class="i18n" data-en="Indicator 2" data-th="ตัวชี้วัดที่ 2">Indicator 2</th><th class="i18n" data-en="Indicator 3" data-th="ตัวชี้วัดที่ 3">Indicator 3</th><th class="i18n" data-en="Indicator 4" data-th="ตัวชี้วัดที่ 4">Indicator 4</th></tr></thead>
+                <tbody>
+                  <tr><td><input value="1"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input value="2"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input value="3"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input value="4"></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                </tbody>
+              </table>
+              <button class="btn no-print" style="margin-top:10px;" onclick="addRow('app5table',5)">+ <span class="i18n" data-en="Add round" data-th="เพิ่มรอบ">Add round</span></button>
+            </div>
+          </div>
+
+          <!-- APPENDIX 6 -->
+          <div class="app-panel" data-appendix="6">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 6 — Group-dynamics position tracking sheet" data-th="ภาคผนวก 6 — แบบติดตามบทบาทในพลวัตกลุ่ม">Appendix 6 — Group-dynamics position tracking sheet</div>
+              <div class="form-sub i18n" data-en="To be completed by the observer during the game session and debriefing" data-th="กรอกโดยผู้สังเกตการณ์ระหว่างเซสชันและการสรุปบทเรียน">To be completed by the observer during the game session and debriefing</div>
+              <div class="field-row">
+                <div class="field"><label class="i18n" data-en="Location / Date / Game" data-th="สถานที่ / วันที่ / เกม">Location / Date / Game</label><input type="text"></div>
+                <div class="field"><label class="i18n" data-en="Name of the recorder" data-th="ชื่อผู้บันทึก">Name of the recorder</label><input type="text"></div>
+              </div>
+              <div class="callout" style="margin:12px 0;">
+                <div class="callout-title i18n" data-en="Reminder — possible positions (non-exhaustive)" data-th="รายการเตือนความจำ — บทบาทที่เป็นไปได้ (ไม่ครบถ้วน)">Reminder — possible positions (non-exhaustive)</div>
+                <p style="margin:0;font-size:13.5px;" class="i18n" data-en="Expert · Leader · Contradictor · Idea launcher · Reformulator · Information requester · Final decision-maker · Mediator" data-th="ผู้เชี่ยวชาญ · ผู้นำ · ผู้โต้แย้ง · ผู้ริเริ่มความคิด · ผู้ทบทวนคำพูด · ผู้ขอข้อมูล · ผู้ตัดสินใจขั้นสุดท้าย · ผู้ไกล่เกลี่ย">Expert · Leader · Contradictor · Idea launcher · Reformulator · Information requester · Final decision-maker · Mediator</p>
+              </div>
+              <table class="mini-table" id="app6table">
+                <thead><tr>
+                  <th class="i18n" data-en="Round (D=debrief)" data-th="รอบ (D=สรุปบทเรียน)">Round (D=debrief)</th>
+                  <th class="i18n" data-en="Participant" data-th="ผู้เข้าร่วม">Participant</th>
+                  <th class="i18n" data-en="Role in game" data-th="บทบาทในเกม">Role in game</th>
+                  <th class="i18n" data-en="Position taken" data-th="บทบาทที่แสดง">Position taken</th>
+                  <th class="i18n" data-en="Why?" data-th="เพราะเหตุใด?">Why?</th>
+                </tr></thead>
+                <tbody>
+                  <tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                  <tr><td><input></td><td><input></td><td><input></td><td><input></td><td><input></td></tr>
+                </tbody>
+              </table>
+              <button class="btn no-print" style="margin-top:10px;" onclick="addRow('app6table',5)">+ <span class="i18n" data-en="Add row" data-th="เพิ่มแถว">Add row</span></button>
+            </div>
+          </div>
+
+          <!-- APPENDIX 7 -->
+          <div class="app-panel" data-appendix="7">
+            <div class="form-card">
+              <div class="form-title i18n" data-en="Appendix 7 — Ex-ante / ex-post questionnaire" data-th="ภาคผนวก 7 — แบบสอบถามก่อน-หลัง">Appendix 7 — Ex-ante / ex-post questionnaire</div>
+              <div class="form-sub i18n" data-en="Standard question bank compiled from ComMod process organisers (2016)" data-th="ชุดคำถามมาตรฐานที่รวบรวมจากผู้จัดกระบวนการ ComMod (2016)">Standard question bank compiled from ComMod process organisers (2016)</div>
+              <div class="callout">
+                <p style="margin:0;font-size:14px;" class="i18n" data-en="Give preference to closed questions and limit open-ended questions to two or three. Adapt the format to respondents (symbols for low literacy, oral questions, moving evaluations...). It's not always necessary to run both ex-ante AND ex-post." data-th="ควรเน้นคำถามแบบปิด (closed questions) และจำกัดคำถามปลายเปิดไว้ที่ 2-3 ข้อ ปรับรูปแบบให้เหมาะกับผู้ตอบ (ใช้สัญลักษณ์สำหรับผู้ที่อ่านเขียนไม่คล่อง ถามด้วยวาจา ใช้การประเมินแบบเคลื่อนที่ ฯลฯ) ไม่จำเป็นต้องทำทั้งแบบก่อนและหลังเสมอไป">Give preference to closed questions and limit open-ended questions to two or three. Adapt the format to respondents (symbols for low literacy, oral questions, moving evaluations...). It's not always necessary to run both ex-ante AND ex-post.</p>
+              </div>
+              <div id="q7groups"><!-- filled by JS from QUESTION_BANK --></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== GLOSSARY ===== -->
+      <section class="block" id="glossary">
+        <span class="kicker" style="background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);">p.52–53</span>
+        <h2 class="i18n" data-en="Glossary" data-th="อภิธานศัพท์">Glossary</h2>
+        <input type="text" class="gloss-search i18n-ph" id="glossSearch" data-en-ph="Search a term…" data-th-ph="ค้นหาคำศัพท์…" placeholder="Search a term…">
+        <div class="gloss-list" id="glossList"><!-- filled by JS --></div>
+      </section>
+
+      <!-- ===== BIBLIOGRAPHY ===== -->
+      <section class="block" id="biblio">
+        <h2 class="i18n" data-en="Bibliography" data-th="บรรณานุกรม">Bibliography</h2>
+        <ul class="plain" style="font-size:14px;color:var(--ink-soft);">
+          <li>Adler, P.A., &amp; Adler, P. (1987). Membership roles in field research: Vol. 6. Qualitative research methods. Newbury Park, CA: Sage Publications.</li>
+          <li>Alvarez, J. (2007). Du jeu vidéo au serious game : approches culturelle, pragmatique et formelle. PhD Thesis, Université de Toulouse 2.</li>
+          <li>Bachelet, R. (2012). Designing and administering a questionnaire. Ecole Centrale de Lille.</li>
+          <li>Chess, C. (2000). Evaluating Environmental Public Participation: Methodological Questions. <i>Journal of Environmental Planning and Management</i>, 43(6), 769–784.</li>
+          <li>COOPLAGE (2020). Coupling Open and Participatory Tools to Let Stakeholders Adapt for Water Management.</li>
+          <li>Crookall, D. (2010). Serious Games, DeBriefing, and Simulation/Gaming as a Discipline. <i>Simulation &amp; Gaming</i> 41(6), 898–920.</li>
+          <li>Daré, W., Barnaud, C., d'Aquino, P., Étienne, M., Fourage, C. &amp; Souchère, V. (2011). The commodian stance: interpersonal skills and expertise. In Etienne M. (2011).</li>
+          <li>Dufour, C. (2007). L'ABC de l'élaboration d'un questionnaire. 34e Congrès annuel de l'ASTED.</li>
+          <li>Etienne, M. (2011). Companion modelling — A participatory approach to support sustainable development. Editions Quae, Versailles.</li>
+          <li>Ferrand, N., &amp; Daniell, K. A. (2006). Comment évaluer la contribution de la modélisation participative au développement durable ? Séminaire DDT, Lille.</li>
+          <li>Gold, R.L. (1958). Roles in sociological field observations. <i>Social Forces</i>, 36(3), 217–223.</li>
+          <li>Jankowski, F. (2012). Participatory observation — From the anthropological field to interdisciplinary and participatory environmental research. CEFE/Université de Montpellier.</li>
+          <li>Schmoll, P. (2011). Jeux sérieux : exploration d'un oxymore. <i>Revue des Sciences sociales</i>, Presses Universitaires de Strasbourg, 158–167.</li>
+          <li>SUP Université Toulouse III Paul Sabatier (2006). Guide d'élaboration de questionnaires d'évaluation des connaissances.</li>
+        </ul>
+      </section>
+
+      <footer class="book-footer">
+        <p class="i18n" data-en="Daré W., Hassenforder E., Dray A., 2020. Observation manual for collective serious games. CIRAD, Montpellier, 68 p. — https://doi.org/10.19182/agritrop/00144" data-th="Daré W., Hassenforder E., Dray A., 2020. คู่มือการสังเกตการณ์เกมจำลองสถานการณ์แบบกลุ่ม CIRAD, Montpellier, 68 หน้า — https://doi.org/10.19182/agritrop/00144">Daré W., Hassenforder E., Dray A., 2020. Observation manual for collective serious games. CIRAD, Montpellier, 68 p.</p>
+        <p class="i18n" data-en="Interactive edition compiled for personal / non-commercial study use, under the original CC BY-NC-SA licence." data-th="ฉบับโต้ตอบนี้จัดทำขึ้นเพื่อการศึกษาส่วนบุคคล/ไม่แสวงหากำไร ภายใต้สัญญาอนุญาต CC BY-NC-SA เดิม">Interactive edition compiled for personal / non-commercial study use, under the original CC BY-NC-SA licence.</p>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   LANGUAGE STATE
+============================================================ */
+let LANG = 'en';
+function t(en, th){ return LANG === 'th' ? th : en; }
+
+function applyStaticLang(){
+  document.documentElement.setAttribute('data-lang', LANG);
+  document.querySelectorAll('.i18n').forEach(el=>{
+    const val = el.getAttribute('data-'+LANG);
+    if(val !== null) el.innerHTML = val;
+  });
+  document.querySelectorAll('.i18n-ph').forEach(el=>{
+    const val = el.getAttribute('data-'+LANG+'-ph');
+    if(val !== null) el.setAttribute('placeholder', val);
+  });
+  document.getElementById('btnEn').classList.toggle('on', LANG==='en');
+  document.getElementById('btnTh').classList.toggle('on', LANG==='th');
+}
+function setLang(l){
+  LANG = l;
+  applyStaticLang();
+  renderObjGrid();
+  renderChips();
+  renderObjTables();
+  renderToolTable();
+  renderPhases();
+  renderGlossary(document.getElementById('glossSearch').value);
+  renderQuestionBank();
+}
+document.getElementById('btnEn').addEventListener('click', ()=>setLang('en'));
+document.getElementById('btnTh').addEventListener('click', ()=>setLang('th'));
+
+/* ============================================================
+   DATA — OBJECTIVES (Step 1 & Step 2 tables, p.22-30)
+============================================================ */
+const COLORS = ['#2E86C1','#3F9350','#D99A2B','#CC4B37','#7B5EA7','#3A3733'];
+const OBJECTIVES = [
+{id:1, en:"Enhancing knowledge transfer and learning", th:"ส่งเสริมการถ่ายทอดความรู้และการเรียนรู้",
+  desc_en:"Players acquire new notions, knowledge or concepts — including learning about the method itself.",
+  desc_th:"ผู้เล่นได้รับความรู้ แนวคิด หรือแนวความคิดใหม่ ๆ รวมถึงการเรียนรู้เกี่ยวกับวิธีการเองด้วย",
+  nonverbal:[
+    {badge:['obs'], en:"Use of artifacts (board, pawn, graphs) by some players.", th:"การใช้อุปกรณ์ประกอบ (กระดาน หมาก กราฟ) โดยผู้เล่นบางคน", ex_en:"Player drawing a graph to follow the evolution of a resource.", ex_th:"ผู้เล่นวาดกราฟติดตามการเปลี่ยนแปลงของทรัพยากร"},
+    {badge:['obs','act'], en:"Change of actions performed by players.", th:"การเปลี่ยนแปลงการกระทำของผู้เล่น", ex_en:"Following info from the facilitator or another player, a player changes a planned action.", ex_th:"หลังได้รับข้อมูลจากผู้อำนวยความสะดวกหรือผู้เล่นคนอื่น ผู้เล่นเปลี่ยนการกระทำที่วางแผนไว้"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Sentences expressing knowledge or perceptions (and their evolution).", th:"ประโยคที่แสดงความรู้หรือการรับรู้ (และการเปลี่ยนแปลง)", ex_en:"“I didn't think it was that difficult...”, “I didn't know my action had such a consequence.”", ex_th:"“ฉันไม่คิดว่ามันจะยากขนาดนี้...”, “ฉันไม่รู้ว่าการกระทำของฉันจะมีผลแบบนี้”"},
+    {badge:['obs'], en:"Comprehension questions asked about the dynamics of the system.", th:"คำถามเพื่อความเข้าใจเกี่ยวกับพลวัตของระบบ", ex_en:"“In which direction does the water flow?”", ex_th:"“น้ำไหลไปทางไหน?”"}
+  ],
+  indicators:[
+    {badge:['ind'], en:"Status of one or more resources.", th:"สถานะของทรัพยากรอย่างน้อยหนึ่งชนิด"},
+    {badge:['ind'], en:"Financial status of players.", th:"สถานะทางการเงินของผู้เล่น"},
+    {badge:['obs'], en:"Number of questions asked about the operation of the system.", th:"จำนวนคำถามที่ถามเกี่ยวกับการทำงานของระบบ"},
+    {badge:['obs'], en:"Count of the qualitative elements expressed (e.g. times 'know'/'understand' is used).", th:"นับจำนวนองค์ประกอบเชิงคุณภาพที่แสดงออก (เช่น จำนวนครั้งที่ใช้คำว่า 'รู้'/'เข้าใจ')"}
+  ]},
+{id:2, en:"Getting values expressed", th:"กระตุ้นให้แสดงค่านิยม (ความเป็นธรรม ความยุติธรรม สิ่งศักดิ์สิทธิ์)",
+  desc_en:"Players express preferences: what they consider right or wrong, just or unjust, sacred, fair.",
+  desc_th:"ผู้เล่นแสดงความชอบ สิ่งที่ตนเห็นว่าถูกหรือผิด ยุติธรรมหรือไม่ยุติธรรม ศักดิ์สิทธิ์ หรือเป็นธรรม",
+  nonverbal:[
+    {badge:['obs'], en:"Physical signs of approval or disapproval.", th:"สัญญาณทางกายที่แสดงการเห็นด้วย/ไม่เห็นด้วย", ex_en:"Nodding, smiling, grouping of like-minded players, patting on the back.", ex_th:"พยักหน้า ยิ้ม รวมกลุ่มกับผู้ที่คิดเหมือนกัน ตบไหล่"},
+    {badge:['obs'], en:"Gestures of reference to the sacred.", th:"ท่าทางที่อ้างอิงถึงสิ่งศักดิ์สิทธิ์", ex_en:"Signs of prayer before an action, blowing on the dice before throwing.", ex_th:"การสวดมนต์ก่อนทำการกระทำ การเป่าลูกเต๋าก่อนทอย"},
+    {badge:['obs'], en:"Illegal / forbidden / beyond-the-rules actions of mutual aid, compassion, or collective interest — or simply surprising.", th:"การกระทำที่ผิดกติกา/นอกกฎเกณฑ์ ในลักษณะช่วยเหลือกัน เห็นอกเห็นใจ หรือเพื่อประโยชน์ส่วนรวม หรือสิ่งที่น่าประหลาดใจ"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Sentences expressing value judgments.", th:"ประโยคที่แสดงการตัดสินคุณค่า", ex_en:"“I didn't think I was able to cheat”, “it's fair/unfair”, “it's not respectful of the elders”, “you're selfish!”", ex_th:"“ฉันไม่คิดว่าฉันจะโกงได้”, “มันยุติธรรม/ไม่ยุติธรรม”, “มันไม่ให้เกียรติผู้อาวุโส”, “คุณเห็นแก่ตัว!”"}
+  ],
+  indicators:[
+    {badge:['ind','obs'], en:"Number of offending players.", th:"จำนวนผู้เล่นที่ทำผิดกติกา"},
+    {badge:['ind'], en:"Financial status of players who show interest in accumulating.", th:"สถานะการเงินของผู้เล่นที่สนใจสะสมทรัพยากร"},
+    {badge:['ind','obs'], en:"Count of qualitative elements (e.g. times 'just'/'equity' is used, religious references).", th:"นับองค์ประกอบเชิงคุณภาพ (เช่น จำนวนครั้งที่ใช้คำว่า 'ยุติธรรม'/'เสมอภาค' หรือการอ้างอิงศาสนา)"}
+  ]},
+{id:3, en:"Exploring new individual strategies", th:"สำรวจกลยุทธ์ใหม่ของแต่ละบุคคล (กระตุ้นแนวปฏิบัติใหม่)",
+  desc_en:"Players imagine new ways to implement their activities and/or propose new actions.",
+  desc_th:"ผู้เล่นคิดค้นวิธีใหม่ในการดำเนินกิจกรรมของตน และ/หรือเสนอการกระทำใหม่ ๆ",
+  nonverbal:[
+    {badge:['obs','act'], en:"New actions or changes to actions performed by players.", th:"การกระทำใหม่หรือการเปลี่ยนแปลงการกระทำของผู้เล่น", ex_en:"A player who planned to maximise income opts instead for a pro-environmental action after facilitator info.", ex_th:"ผู้เล่นที่วางแผนจะทำกำไรสูงสุด กลับเลือกทำการกระทำที่เป็นมิตรต่อสิ่งแวดล้อมแทน หลังได้รับข้อมูลจากผู้อำนวยความสะดวก"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Sentences expressing changes in practices or proposals for new practices.", th:"ประโยคที่แสดงการเปลี่ยนแปลงแนวปฏิบัติหรือการเสนอแนวปฏิบัติใหม่", ex_en:"“Maybe I could do...”, “I'm going to test...”, “I've never done this before...”", ex_th:"“บางทีฉันอาจจะลอง...”, “ฉันจะทดสอบ...”, “ฉันไม่เคยทำแบบนี้มาก่อน...”"}
+  ],
+  indicators:[
+    {badge:['ind','obs','act'], en:"Number of proposals for new practices made by players.", th:"จำนวนข้อเสนอแนวปฏิบัติใหม่ที่ผู้เล่นเสนอ"}
+  ]},
+{id:4, en:"Stimulating new organisations and institutions", th:"กระตุ้นการเกิดขึ้นขององค์กรและสถาบันใหม่",
+  desc_en:"Players discuss new rules (management, allocation, sanctions, incentives, laws) and/or propose new collective organisations.",
+  desc_th:"ผู้เล่นอภิปรายกฎเกณฑ์ใหม่ (การจัดการ การจัดสรร บทลงโทษ แรงจูงใจ กฎหมาย) และ/หรือเสนอองค์กรกลุ่มใหม่",
+  nonverbal:[
+    {badge:['obs'], en:"Lawful or unlawful arrangements reflected in actions, attitudes, groupings or evictions of players.", th:"ข้อตกลงที่ถูกหรือผิดกฎหมายซึ่งสะท้อนในการกระทำ ท่าที การรวมกลุ่ม หรือการขับไล่ผู้เล่น", ex_en:"Corruption via bribes, signing of an agreement.", ex_th:"การทุจริตผ่านสินบน การลงนามข้อตกลง"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Spontaneous creation of a collective (group, committee, association, network, cooperative).", th:"การจัดตั้งกลุ่มร่วมโดยธรรมชาติ (กลุ่ม คณะกรรมการ สมาคม เครือข่าย สหกรณ์)", ex_en:"“If we shared this, if we got together...”", ex_th:"“ถ้าเราแบ่งปันสิ่งนี้ ถ้าเรารวมกัน...”"},
+    {badge:['obs','act'], en:"Decisions on management rules, resource allocation, plans, sanctions, incentives, new laws.", th:"การตัดสินใจเกี่ยวกับกฎการจัดการ การจัดสรรทรัพยากร แผนงาน บทลงโทษ แรงจูงใจ กฎหมายใหม่"},
+    {badge:['obs'], en:"Relationships between individuals and the collective they belong to in the game.", th:"ความสัมพันธ์ระหว่างบุคคลและกลุ่มที่ตนสังกัดในเกม", ex_en:"Players from one village interacting with another village in conflict due to neighbourhood.", ex_th:"ผู้เล่นจากหมู่บ้านหนึ่งมีปฏิสัมพันธ์กับอีกหมู่บ้านที่ขัดแย้งกันเรื่องพื้นที่ติดกัน"},
+    {badge:['obs','pos'], en:"Identification of a representative to attend a meeting.", th:"การเลือกตัวแทนเข้าร่วมประชุม"},
+    {badge:['obs','ind'], en:"Exchange of resources among players.", th:"การแลกเปลี่ยนทรัพยากรระหว่างผู้เล่น", ex_en:"Loan of money, seeds.", ex_th:"การให้ยืมเงิน เมล็ดพันธุ์"}
+  ],
+  indicators:[
+    {badge:['ind'], en:"Count of qualitative elements expressed (e.g. times proposed as representative, resources exchanged, sanctions/rewards).", th:"นับองค์ประกอบเชิงคุณภาพ (เช่น จำนวนครั้งที่ถูกเสนอเป็นตัวแทน ทรัพยากรที่แลกเปลี่ยน บทลงโทษ/รางวัล)"}
+  ]},
+{id:5, en:"Promoting relationships between players", th:"ส่งเสริมความสัมพันธ์ระหว่างผู้เล่น",
+  desc_en:"Each player understands the point of view and constraints of others, creates new interpersonal relationships, and reduces tensions.",
+  desc_th:"ผู้เล่นแต่ละคนเข้าใจมุมมองและข้อจำกัดของผู้อื่น สร้างความสัมพันธ์ระหว่างบุคคลใหม่ และลดความตึงเครียด",
+  nonverbal:[
+    {badge:['obs'], en:"Appearance of signs of empathy.", th:"สัญญาณของความเห็นอกเห็นใจ", ex_en:"Lending money to a player in difficulty.", ex_th:"การให้ยืมเงินแก่ผู้เล่นที่กำลังลำบาก"},
+    {badge:['obs','pos'], en:"Appearance of new roles or positions in the group.", th:"การเกิดขึ้นของบทบาทหรือตำแหน่งใหม่ในกลุ่ม", ex_en:"A leader who decides; a player who moves closer to / away from the group.", ex_th:"ผู้นำที่ตัดสินใจ; ผู้เล่นที่ขยับเข้าใกล้/ออกห่างจากกลุ่ม"},
+    {badge:['obs'], en:"Formation of groups facilitating exchanges (possibly at the expense of other players).", th:"การรวมกลุ่มที่เอื้อต่อการแลกเปลี่ยน (อาจเกิดขึ้นโดยเสียประโยชน์ของผู้เล่นคนอื่น)"},
+    {badge:['obs'], en:"Positions of individuals in the gaming space reflecting privileged exchanges / exclusion.", th:"ตำแหน่งของบุคคลในพื้นที่เล่นเกมที่สะท้อนการแลกเปลี่ยนแบบเลือกปฏิบัติ/การกีดกัน"},
+    {badge:['obs'], en:"Use of artifacts by some players to explain something to others.", th:"การใช้อุปกรณ์ประกอบเพื่ออธิบายให้ผู้เล่นคนอื่นเข้าใจ"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Conflicts, tensions, collaboration, cooperation, solidarity, trust.", th:"ความขัดแย้ง ความตึงเครียด ความร่วมมือ ความสามัคคี ความไว้วางใจ"},
+    {badge:['obs'], en:"Use of collective pronouns (we/you/they) expressing group formation or exclusion.", th:"การใช้สรรพนามกลุ่ม (เรา/พวกคุณ/พวกเขา) ที่แสดงการก่อตัวของกลุ่มหรือการกีดกัน", ex_en:"“Here's what we can do...”", ex_th:"“นี่คือสิ่งที่เราทำได้...”"},
+    {badge:['obs','pos'], en:"Emergence of leader, follower, disrupter, decision-maker.", th:"การเกิดขึ้นของผู้นำ ผู้ตาม ผู้ก่อกวน ผู้ตัดสินใจ", ex_en:"“You don't let me...”", ex_th:"“คุณไม่ให้ฉัน...”"},
+    {badge:['obs'], en:"Understanding, interest in others.", th:"ความเข้าใจ ความสนใจในผู้อื่น", ex_en:"“I understand better why X is reacting this way.”", ex_th:"“ฉันเข้าใจมากขึ้นว่าทำไม X ถึงตอบสนองแบบนี้”"},
+    {badge:['obs'], en:"Opinion on others.", th:"ความคิดเห็นต่อผู้อื่น", ex_en:"“I didn't think he was like that.”", ex_th:"“ฉันไม่คิดว่าเขาจะเป็นแบบนั้น”"}
+  ],
+  indicators:[
+    {badge:['obs','ind'], en:"Monitoring the sharing of speeches (balanced or not): number &amp; length of speeches per person.", th:"ติดตามการแบ่งเวลาพูด (สมดุลหรือไม่): จำนวนและระยะเวลาการพูดของแต่ละคน"},
+    {badge:['obs','ind'], en:"Number of players in difficulty (could not perform desired actions).", th:"จำนวนผู้เล่นที่ประสบปัญหา (ไม่สามารถทำการกระทำที่ต้องการได้)"},
+    {badge:['obs','ind'], en:"Counting qualitative elements (interactions between players, 'we' count, money-lending count).", th:"นับองค์ประกอบเชิงคุณภาพ (ปฏิสัมพันธ์ระหว่างผู้เล่น จำนวนครั้งที่ใช้คำว่า 'เรา' จำนวนการให้ยืมเงิน)"}
+  ]},
+{id:6, en:"Testing, validating or improving a game", th:"ทดสอบ ตรวจสอบ หรือปรับปรุงเกม",
+  desc_en:"Check whether the game is representative of real dynamics, balanced, and fun/interesting for all players.",
+  desc_th:"ตรวจสอบว่าเกมสะท้อนพลวัตจริง มีความสมดุล และสนุก/น่าสนใจสำหรับผู้เล่นทุกคนหรือไม่",
+  nonverbal:[
+    {badge:['obs'], en:"Signs of interest or disinterest.", th:"สัญญาณของความสนใจหรือไม่สนใจ", ex_en:"Yawning; moving in/out of the play area; standing/sitting; active/passive players; smiles/laughs.", ex_th:"การหาว การเดินเข้า-ออกพื้นที่เล่น การยืน/นั่ง ผู้เล่นที่กระตือรือร้น/เฉื่อยชา รอยยิ้ม/เสียงหัวเราะ"}
+  ],
+  verbal:[
+    {badge:['obs'], en:"Interest/disinterest, suggestions for improvement, blockages/incomprehension, membership/rejection, link with reality, request to continue/stop, request to invite others.", th:"ความสนใจ/ไม่สนใจ ข้อเสนอแนะปรับปรุง อุปสรรค/ความไม่เข้าใจ การยอมรับ/ปฏิเสธ ความเชื่อมโยงกับความเป็นจริง คำขอให้ทำต่อ/หยุด คำขอให้เชิญคนอื่นมาร่วม", ex_en:"“Your price evolution is not realistic! It represents our daily life so well!”", ex_th:"“การเปลี่ยนแปลงราคาของคุณไม่สมจริงเลย! มันสะท้อนชีวิตประจำวันของเราได้ดีมาก!”"}
+  ],
+  indicators:[
+    {badge:['ind'], en:"Unexpected imbalance of indicators.", th:"ความไม่สมดุลของตัวชี้วัดที่ไม่คาดคิด", ex_en:"Distribution of resources.", ex_th:"การกระจายทรัพยากร"},
+    {badge:['obs'], en:"Count of qualitative elements expressed (smiles, sentences).", th:"นับองค์ประกอบเชิงคุณภาพที่แสดงออก (รอยยิ้ม ประโยค)"},
+    {badge:['obs','ind'], en:"Number of players in difficulty.", th:"จำนวนผู้เล่นที่ประสบปัญหา"}
+  ]}
+];
+
+function renderObjGrid(){
+  const grid = document.getElementById('objGrid');
+  grid.innerHTML = OBJECTIVES.map((o,i)=>`
+    <div class="obj-card" style="border-top-color:${COLORS[i]}">
+      <div class="n">0${o.id}</div>
+      <h4>${t(o.en,o.th)}</h4>
+      <p style="font-size:13px;color:var(--ink-soft);margin:8px 0 0;">${t(o.desc_en,o.desc_th)}</p>
+    </div>`).join('');
+}
+
+function badgesHtml(arr){
+  return arr.map(b=>`<span class="badge ${b}">${b.toUpperCase()}</span>`).join('');
+}
+function colHtml(items){
+  if(!items.length) return `<p style="color:var(--ink-soft);font-size:13px;">—</p>`;
+  return `<ul>${items.map(it=>`<li>${badgesHtml(it.badge)}${t(it.en,it.th)}${it.ex_en?`<span class="ex">${t('e.g. '+it.ex_en,'ตัวอย่าง: '+it.ex_th)}</span>`:''}</li>`).join('')}</ul>`;
+}
+
+let selectedObjectives = new Set([1]);
+function renderChips(){
+  const row = document.getElementById('objChips');
+  let html = `<button class="chip chip-all" data-all="1">${t('Show all','แสดงทั้งหมด')}</button>`;
+  html += OBJECTIVES.map(o=>`<button class="chip" data-obj="${o.id}" data-on="${selectedObjectives.has(o.id)}">${o.id} · ${t(o.en,o.th).split(' ').slice(0,3).join(' ')}…</button>`).join('');
+  row.innerHTML = html;
+  row.querySelectorAll('.chip[data-obj]').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const id = parseInt(chip.getAttribute('data-obj'));
+      if(selectedObjectives.has(id)) selectedObjectives.delete(id); else selectedObjectives.add(id);
+      renderChips(); renderObjTables();
+    });
+  });
+  row.querySelector('.chip-all').addEventListener('click', ()=>{
+    selectedObjectives = new Set(OBJECTIVES.map(o=>o.id));
+    renderChips(); renderObjTables();
+  });
+}
+function renderObjTables(){
+  const wrap = document.getElementById('objTables');
+  const list = OBJECTIVES.filter(o=>selectedObjectives.has(o.id));
+  if(!list.length){ wrap.innerHTML = `<p style="color:var(--ink-soft);">${t('Select at least one objective above.','กรุณาเลือกวัตถุประสงค์อย่างน้อยหนึ่งข้อด้านบน')}</p>`; return; }
+  wrap.innerHTML = list.map((o,idx)=>{
+    const color = COLORS[o.id-1];
+    return `<div class="objTable">
+      <div class="objhead" style="background:${color}">${t('Objective','วัตถุประสงค์')} ${o.id} — ${t(o.en,o.th)}</div>
+      <div class="objbody">
+        <div class="objcol"><h5>${t('Non-verbal','อวัจนภาษา')}</h5>${colHtml(o.nonverbal)}</div>
+        <div class="objcol"><h5>${t('Verbal','คำพูด')}</h5>${colHtml(o.verbal)}</div>
+        <div class="objcol"><h5>${t('Indicators','ตัวชี้วัด')}</h5>${colHtml(o.indicators)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   STEP 3 — TOOL TABLE
+============================================================ */
+const TOOLS = [
+  {phase_en:"Briefing", phase_th:"ชี้แจง", tool_en:"Game session description sheet", tool_th:"แบบบรรยายเซสชันเกม", app:"1", badge:null},
+  {phase_en:"Briefing", phase_th:"ชี้แจง", tool_en:"Attendance list", tool_th:"รายชื่อผู้เข้าร่วม", app:"2", badge:null},
+  {phase_en:"Briefing", phase_th:"ชี้แจง", tool_en:"Ex-ante questionnaire", tool_th:"แบบสอบถามก่อนเล่น", app:"7", badge:null},
+  {phase_en:"Game rounds", phase_th:"รอบเล่นเกม", tool_en:"Indicator tracking sheet", tool_th:"แบบติดตามตัวชี้วัด", app:"5", badge:'ind'},
+  {phase_en:"Game rounds", phase_th:"รอบเล่นเกม", tool_en:"Group-dynamics position sheet", tool_th:"แบบติดตามบทบาทในกลุ่ม", app:"6", badge:'pos'},
+  {phase_en:"Game rounds", phase_th:"รอบเล่นเกม", tool_en:"Player action tracking sheet", tool_th:"แบบติดตามการกระทำของผู้เล่น", app:"4", badge:'act'},
+  {phase_en:"Debriefing", phase_th:"สรุปบทเรียน", tool_en:"Group-dynamics position sheet", tool_th:"แบบติดตามบทบาทในกลุ่ม", app:"6", badge:'pos'},
+  {phase_en:"Debriefing", phase_th:"สรุปบทเรียน", tool_en:"Ex-post questionnaire", tool_th:"แบบสอบถามหลังเล่น", app:"7", badge:null},
+  {phase_en:"Entire session", phase_th:"ตลอดเซสชัน", tool_en:"Game session observation sheet", tool_th:"แบบสังเกตการณ์เซสชันเกม", app:"3", badge:'obs'},
+  {phase_en:"Entire session", phase_th:"ตลอดเซสชัน", tool_en:"Video, audio, photos, computer recording", tool_th:"วิดีโอ เสียง ภาพถ่าย การบันทึกด้วยคอมพิวเตอร์", app:"—", badge:null},
+];
+function renderToolTable(){
+  const body = document.getElementById('toolTableBody');
+  body.innerHTML = TOOLS.map(r=>`<tr>
+    <td><b>${t(r.phase_en,r.phase_th)}</b></td>
+    <td>${r.badge?`<span class="badge ${r.badge}">${r.badge.toUpperCase()}</span>`:''}${t(r.tool_en,r.tool_th)}</td>
+    <td>${r.app==='—'?'—':`<a href="#appendices" class="app-link" onclick="goToAppendix('${r.app}')">${t('App. ','ภาคผนวก ')+r.app} ↗</a>`}</td>
+  </tr>`).join('');
+}
+
+/* ============================================================
+   DEBRIEFING — 5 PHASES
+============================================================ */
+const PHASES = [
+  {ic:'♥', en:"Emotions", th:"อารมณ์ความรู้สึก",
+   body_en:"Sharing the emotions felt by each participant. Essential to let players get rid of negative feelings (resentment, anger, misunderstanding, failure) that could limit their learning and reflection.",
+   body_th:"แบ่งปันความรู้สึกที่ผู้เข้าร่วมแต่ละคนสัมผัส เป็นขั้นตอนสำคัญที่ช่วยให้ผู้เล่นปลดปล่อยความรู้สึกด้านลบ (ความไม่พอใจ ความโกรธ ความเข้าใจผิด ความล้มเหลว) ที่อาจจำกัดการเรียนรู้และการไตร่ตรองของพวกเขา"},
+  {ic:'★', en:"Events", th:"เหตุการณ์",
+   body_en:"Sharing the progress of the entire session among all players: tasks and actions carried out, game routines, highlights (curve/indicator monitoring), changes in pace due to in-game events.",
+   body_th:"แบ่งปันความคืบหน้าของทั้งเซสชันให้ผู้เล่นทุกคนทราบ: ภารกิจและการกระทำที่ทำไป กิจวัตรของเกม จุดเด่น (การติดตามกราฟ/ตัวชี้วัด) การเปลี่ยนจังหวะจากเหตุการณ์ในเกม"},
+  {ic:'?', en:"Explanations", th:"คำอธิบาย",
+   body_en:"The same fact can have several explanations — put them into perspective through players' behaviours and the individual/collective strategies that led to these results.",
+   body_th:"ข้อเท็จจริงเดียวกันอาจมีคำอธิบายได้หลายแบบ ต้องนำมาพิจารณาผ่านพฤติกรรมของผู้เล่นและกลยุทธ์ของแต่ละคน/ของกลุ่มที่นำไปสู่ผลลัพธ์เหล่านั้น"},
+  {ic:'⇄', en:"Link to reality", th:"ความเชื่อมโยงกับความเป็นจริง",
+   body_en:"Going back over the links between the game and the real situation at the origin of the session (convergences, divergences).",
+   body_th:"ย้อนกลับไปพิจารณาความเชื่อมโยงระหว่างเกมกับสถานการณ์จริงที่เป็นต้นกำเนิดของเซสชัน (จุดที่สอดคล้องและจุดที่แตกต่าง)"},
+  {ic:'↗', en:"Projection into the future", th:"การมองไปข้างหน้า",
+   body_en:"How the results of the game session will be used in the future. Generally not based on observational data, but worth noting if players mention it spontaneously.",
+   body_th:"ผลลัพธ์ของเซสชันเกมจะถูกนำไปใช้ในอนาคตอย่างไร โดยทั่วไปไม่ได้อ้างอิงจากข้อมูลที่สังเกตได้ แต่ควรบันทึกไว้หากผู้เล่นพูดถึงเองโดยธรรมชาติ"}
+];
+let activePhase = 0;
+function renderPhases(){
+  const rail = document.getElementById('phaseRail');
+  rail.innerHTML = PHASES.map((p,i)=>`<div class="phase-btn ${i===activePhase?'active':''}" data-i="${i}"><span class="ic">${p.ic}</span><span class="lb">${t(p.en,p.th)}</span></div>`).join('');
+  rail.querySelectorAll('.phase-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{ activePhase = parseInt(btn.getAttribute('data-i')); renderPhases(); });
+  });
+  const detail = document.getElementById('phaseDetail');
+  const p = PHASES[activePhase];
+  detail.innerHTML = `<h3 style="margin-top:0;">${p.ic} ${t(p.en,p.th)}</h3><p>${t(p.body_en,p.body_th)}</p>
+    ${activePhase<=3?`<div class="quote-example">${t('Example (Events → Explanations → Link to reality, chained): “I chose to plant wheat on my plot <b>[event]</b> because I didn\'t have enough money to plant sunflowers <b>[explanation]</b>, and it\'s true that in reality that\'s what happened to me several years in a row <b>[link to reality]</b>.”','ตัวอย่าง (เหตุการณ์ → คำอธิบาย → ความเชื่อมโยงกับความเป็นจริง ต่อเนื่องกัน): “ฉันเลือกปลูกข้าวสาลีในแปลงของฉัน <b>[เหตุการณ์]</b> เพราะฉันไม่มีเงินพอจะปลูกทานตะวัน <b>[คำอธิบาย]</b> และในความเป็นจริงมันก็เกิดขึ้นกับฉันแบบนี้มาหลายปีติดต่อกัน <b>[ความเชื่อมโยงกับความเป็นจริง]</b>”')}</div>`:''}`;
+}
+
+/* ============================================================
+   GLOSSARY
+============================================================ */
+const GLOSSARY = [
+  {en:"Briefing", th:"การชี้แจง (Briefing)", def_en:"The moment just before game time when the facilitator welcomes participants, introduces the session's objective/organisation, and explains the game elements.", def_th:"ช่วงเวลาก่อนเริ่มเล่นเกม ที่ผู้อำนวยความสะดวกต้อนรับผู้เข้าร่วม แนะนำวัตถุประสงค์/การจัดเซสชัน และอธิบายองค์ประกอบของเกม"},
+  {en:"Cold analysis", th:"การวิเคราะห์แบบเย็น (Cold analysis)", def_en:"Interpretation of observed data after the game session ends, for research purposes or to report long-term effects.", def_th:"การตีความข้อมูลที่สังเกตได้ภายหลังเซสชันจบลง เพื่อการวิจัยหรือรายงานผลระยะยาว"},
+  {en:"ComMod", th:"ComMod", def_en:"An association whose goal is to design, analyse, develop and promote scientific research and its applications in Companion Modelling (role-playing, multi-agent modelling, social simulation).", def_th:"สมาคมที่มีเป้าหมายในการออกแบบ วิเคราะห์ พัฒนา และส่งเสริมงานวิจัยทางวิทยาศาสตร์และการประยุกต์ใช้ในแนวทาง Companion Modelling (การสวมบทบาท การจำลองแบบหลายตัวแทน การจำลองทางสังคม)"},
+  {en:"Debriefing", th:"การสรุปบทเรียน (Debriefing)", def_en:"The moment just after game time when the facilitator gets players to comment on the experience they've just lived, returning from play to the real situation.", def_th:"ช่วงเวลาหลังจบการเล่นเกม ที่ผู้อำนวยความสะดวกให้ผู้เล่นแสดงความคิดเห็นต่อประสบการณ์ที่เพิ่งผ่านมา เป็นการกลับจากช่วงเล่นเกมสู่สถานการณ์จริง"},
+  {en:"Facilitator", th:"ผู้อำนวยความสะดวก (Facilitator)", def_en:"Person who leads the gaming session, presents the rules, organises play, encourages dialogue and maintains the playful atmosphere — the 'master of the game'.", def_th:"บุคคลผู้นำเซสชันเกม นำเสนอกติกา จัดการการเล่น กระตุ้นบทสนทนา และรักษาบรรยากาศสนุกสนาน — เปรียบเสมือน 'เจ้าของเกม'"},
+  {en:"Game time", th:"ช่วงเล่นเกม (Game time)", def_en:"The time during which participants discover the game components and interact with each other, usually composed of several rounds.", def_th:"ช่วงเวลาที่ผู้เข้าร่วมสำรวจองค์ประกอบของเกมและมีปฏิสัมพันธ์กัน โดยทั่วไปประกอบด้วยหลายรอบ"},
+  {en:"Indicators", th:"ตัวชี้วัด (Indicators)", def_en:"Numbers used to provide information about the value of a quantity, e.g. state of a resource, money in the possession of players.", def_th:"ตัวเลขที่ใช้บอกค่าปริมาณสิ่งใดสิ่งหนึ่ง เช่น สถานะของทรัพยากร เงินที่ผู้เล่นถือครอง"},
+  {en:"Monitoring and evaluation", th:"การติดตามและประเมินผล (Monitoring and evaluation)", def_en:"A systematic investigation of an object, carried out for a variety of purposes, by a variety of stakeholders, at various times.", def_th:"การตรวจสอบเชิงระบบของสิ่งใดสิ่งหนึ่ง ดำเนินการเพื่อวัตถุประสงค์ที่หลากหลาย โดยผู้มีส่วนได้ส่วนเสียหลายฝ่าย และในหลายช่วงเวลา"},
+  {en:"Observation", th:"การสังเกตการณ์ (Observation)", def_en:"The act of looking closely at phenomena, events and people in order to study them, understand them, record them, draw conclusions from them.", def_th:"การเฝ้าดูปรากฏการณ์ เหตุการณ์ และผู้คนอย่างใกล้ชิด เพื่อศึกษา ทำความเข้าใจ บันทึก และสรุปผล"},
+  {en:"Observation tool", th:"เครื่องมือสังเกตการณ์ (Observation tool)", def_en:"Techniques or procedures used to obtain and collect data about the gaming session — sheets, questionnaires, indicator trackers.", def_th:"เทคนิคหรือขั้นตอนที่ใช้เก็บรวบรวมข้อมูลเกี่ยวกับเซสชันเกม เช่น แบบฟอร์ม แบบสอบถาม แบบติดตามตัวชี้วัด"},
+  {en:"Observer", th:"ผู้สังเกตการณ์ (Observer)", def_en:"A person responsible for collecting data on the game session and providing observed items to enrich the debriefing.", def_th:"บุคคลที่รับผิดชอบในการเก็บข้อมูลของเซสชันเกม และนำสิ่งที่สังเกตได้มาเสริมการสรุปบทเรียน"},
+  {en:"Players", th:"ผู้เล่น (Players)", def_en:"Session participants who are active during the game rounds.", def_th:"ผู้เข้าร่วมเซสชันที่มีบทบาทเชิงรุกระหว่างรอบเล่นเกม"},
+  {en:"Posture", th:"ท่าที (Posture)", def_en:"The moral attitude of the observer reflected in the emotional, social, philosophical and political position taken within the group of players.", def_th:"ท่าทีเชิงศีลธรรมของผู้สังเกตการณ์ที่สะท้อนผ่านจุดยืนด้านอารมณ์ สังคม ปรัชญา และการเมืองในกลุ่มผู้เล่น"},
+  {en:"Serious game", th:"เกมจำลองสถานการณ์ (Serious game)", def_en:"An application (computerised or not) that combines serious aspects (teaching, learning, communication, marketing, information) and playful aspects.", def_th:"แอปพลิเคชัน (ไม่ว่าจะใช้คอมพิวเตอร์หรือไม่ก็ตาม) ที่ผสานแง่มุมจริงจัง (การสอน การเรียนรู้ การสื่อสาร การตลาด ข้อมูล) เข้ากับแง่มุมสนุกสนาน"},
+  {en:"Synthetic notes", th:"บันทึกสรุป (Synthetic notes)", def_en:"Summaries of observed elements, without recording the whole discussion that led to them.", def_th:"บันทึกสรุปเหตุการณ์ที่สังเกตได้ โดยไม่ต้องจดบทสนทนาทั้งหมดที่นำไปสู่เหตุการณ์นั้น"},
+  {en:"System", th:"ระบบ (System)", def_en:"A real situation involving interactions between people and nature — pastoralism, farmland, urban gardens, multi-use water management.", def_th:"สถานการณ์จริงที่เกี่ยวข้องกับปฏิสัมพันธ์ระหว่างมนุษย์กับธรรมชาติ เช่น การเลี้ยงสัตว์ ที่ดินเกษตร สวนในเมือง การจัดการน้ำแบบหลายประโยชน์"},
+  {en:"Technician", th:"ช่างเทคนิค (Technician)", def_en:"Person in charge of the technical recording of players' actions — software, photos, videos.", def_th:"บุคคลที่รับผิดชอบการบันทึกทางเทคนิคของการกระทำของผู้เล่น เช่น ซอฟต์แวร์ ภาพถ่าย วิดีโอ"},
+  {en:"Verbatim", th:"คำพูดต้นฉบับ (Verbatim)", def_en:"Complete reproduction of what players say — the whole sentence written without changing it.", def_th:"การจดบันทึกคำพูดของผู้เล่นแบบคำต่อคำ โดยไม่มีการเปลี่ยนแปลงข้อความ"}
+];
+function renderGlossary(filterTxt){
+  const list = document.getElementById('glossList');
+  const f = (filterTxt||'').toLowerCase();
+  const items = GLOSSARY.filter(g=> g.en.toLowerCase().includes(f) || g.th.includes(f) );
+  list.innerHTML = items.map(g=>`<div class="gloss-item"><div class="gloss-term">${t(g.en,g.th)}</div><div class="gloss-def">${t(g.def_en,g.def_th)}</div></div>`).join('') || `<p style="color:var(--ink-soft)">${t('No matching term.','ไม่พบคำศัพท์ที่ตรงกัน')}</p>`;
+}
+document.getElementById('glossSearch').addEventListener('input', e=>renderGlossary(e.target.value));
+
+/* ============================================================
+   APPENDIX 7 — question bank
+============================================================ */
+const QUESTION_BANK = [
+  {cat_en:"General", cat_th:"ทั่วไป", qs:[
+    {en:"Was it useful? What aspects could be dealt with in future use?", th:"เกมนี้มีประโยชน์หรือไม่? ควรปรับปรุงในแง่มุมใดสำหรับการใช้งานครั้งต่อไป?"},
+    {en:"(Before/After) What are your expectations? Did the session meet them?", th:"(ก่อน/หลัง) คุณคาดหวังอะไร? เซสชันนี้ตรงกับความคาดหวังหรือไม่?"}
+  ]},
+  {cat_en:"About the game tool", cat_th:"เกี่ยวกับตัวเกม", qs:[
+    {en:"Was it easy to understand? Was it fun? Was it realistic?", th:"เข้าใจง่ายหรือไม่? สนุกหรือไม่? สมจริงหรือไม่?"},
+    {en:"What improvements would you make to the game?", th:"คุณจะปรับปรุงเกมนี้อย่างไร?"}
+  ]},
+  {cat_en:"Learning", cat_th:"การเรียนรู้", qs:[
+    {en:"What did you learn from the game / about a specific issue?", th:"คุณได้เรียนรู้อะไรจากเกม / เกี่ยวกับประเด็นใดประเด็นหนึ่งโดยเฉพาะ?"},
+    {en:"(Before/After) What are the important elements / processes of the system under consideration?", th:"(ก่อน/หลัง) องค์ประกอบ/กระบวนการที่สำคัญของระบบที่พิจารณาคืออะไร?"}
+  ]},
+  {cat_en:"Learning about others", cat_th:"การเรียนรู้เกี่ยวกับผู้อื่น", qs:[
+    {en:"Were you able to exchange with others and understand them better?", th:"คุณสามารถแลกเปลี่ยนกับผู้อื่นและเข้าใจพวกเขามากขึ้นหรือไม่?"},
+    {en:"Do you think this session changed your understanding of social relationships within this system?", th:"คุณคิดว่าเซสชันนี้เปลี่ยนความเข้าใจของคุณเกี่ยวกับความสัมพันธ์ทางสังคมในระบบนี้หรือไม่?"}
+  ]},
+  {cat_en:"Social interaction &amp; collective action", cat_th:"ปฏิสัมพันธ์ทางสังคม &amp; การกระทำร่วมกัน", qs:[
+    {en:"What is your opinion of your relationship with participant X? What blockages did you have?", th:"คุณคิดอย่างไรกับความสัมพันธ์ของคุณกับผู้เข้าร่วม X? มีอุปสรรคอะไรบ้าง?"},
+    {en:"Do you think there was a lot of controversy among the participants? Did you have a say in the group?", th:"คุณคิดว่ามีความขัดแย้งมากในหมู่ผู้เข้าร่วมหรือไม่? คุณมีสิทธิ์ออกความเห็นในกลุ่มหรือไม่?"}
+  ]},
+  {cat_en:"Collective decisions", cat_th:"การตัดสินใจร่วมกัน", qs:[
+    {en:"Do you think the game helped you to think collectively? Did you agree with the collective choice made?", th:"คุณคิดว่าเกมช่วยให้คุณคิดแบบส่วนรวมหรือไม่? คุณเห็นด้วยกับทางเลือกร่วมที่ตัดสินใจหรือไม่?"},
+    {en:"Do you think your opinion was taken into account in the collective decisions?", th:"คุณคิดว่าความเห็นของคุณถูกนำไปพิจารณาในการตัดสินใจร่วมหรือไม่?"}
+  ]}
+];
+function renderQuestionBank(){
+  const wrap = document.getElementById('q7groups');
+  wrap.innerHTML = QUESTION_BANK.map(g=>`
+    <h3 style="font-size:15.5px;">${t(g.cat_en,g.cat_th)}</h3>
+    <div class="field">
+    ${g.qs.map(q=>`<div style="margin-bottom:10px;"><p style="margin:0 0 4px;font-size:14px;">${t(q.en,q.th)}</p><textarea placeholder="${t('Answer…','คำตอบ…')}"></textarea></div>`).join('')}
+    </div>`).join('');
+}
+
+/* ============================================================
+   APPENDIX TAB SWITCHING
+============================================================ */
+function activateAppendix(n){
+  document.querySelectorAll('.app-tab').forEach(x=>x.classList.toggle('active', x.getAttribute('data-appendix')===String(n)));
+  document.querySelectorAll('.app-panel').forEach(x=>x.classList.toggle('active', x.getAttribute('data-appendix')===String(n)));
+}
+document.querySelectorAll('.app-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=> activateAppendix(tab.getAttribute('data-appendix')) );
+});
+function goToAppendix(n){
+  activateAppendix(n);
+  document.getElementById('appendices').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ============================================================
+   ADD ROW (appendix mini-tables)
+============================================================ */
+function addRow(tableId, cols){
+  const tbody = document.getElementById(tableId).querySelector('tbody');
+  const tr = document.createElement('tr');
+  for(let i=0;i<cols;i++){ const td=document.createElement('td'); td.innerHTML='<input>'; tr.appendChild(td); }
+  tbody.appendChild(tr);
+}
+
+/* ============================================================
+   SCROLLSPY + PROGRESS BAR + MOBILE MENU + PRINT
+============================================================ */
+const navLinks = Array.from(document.querySelectorAll('#navlist a'));
+const sections = navLinks.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll(){
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progressBar').style.width = (docHeight>0 ? (scrollTop/docHeight*100) : 0) + '%';
+  let current = sections[0];
+  for(const s of sections){ if(s.getBoundingClientRect().top - 90 <= 0) current = s; }
+  navLinks.forEach(a=>a.classList.remove('active'));
+  const idx = sections.indexOf(current);
+  if(idx>=0) navLinks[idx].classList.add('active');
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+document.getElementById('printBtn').addEventListener('click', ()=>window.print());
+navLinks.forEach(a=>a.addEventListener('click', ()=>document.getElementById('sidebar').classList.remove('open')));
+
+/* ============================================================
+   INIT
+============================================================ */
+applyStaticLang();
+renderObjGrid();
+renderChips();
+renderObjTables();
+renderToolTable();
+renderPhases();
+renderGlossary('');
+renderQuestionBank();
+onScroll();
+</script>
+</body>
+</html>
